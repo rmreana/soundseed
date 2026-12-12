@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "couple-moments",
+    "name": "Couple moments",
+    "description": "Soft montage of small couple moments (hands, laughs, routines) that makes the song feel like 'our song'.",
+    "compatible_moods": [
+      "romantic",
+      "dreamy",
+      "happy",
+      "nostalgic",
+      "emotional",
+      "chill"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "Intimate detail shot with text dedicating it ('for the one who...').",
+    "scene_structure": [
+      "Dedication text over intimate detail",
+      "Small routine moment",
+      "Laughing moment",
+      "Slow dance or embrace on chorus",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Warm, intimate footage",
+      "Hands and details"
+    ],
+    "editing_style": "Soft crossfades, slow motion on the chorus, warm grade.",
+    "audience_traits": [
+      "romantic",
+      "relationship",
+      "aesthetic"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Our song: {title}",
+      "{title} for two"
+    ],
+    "hooks": [
+      "This is our song now: {title}",
+      "For the one who makes {theme} feel easy",
+      "Tag the person you'd slow-dance to {title} with"
+    ],
+    "captions": [
+      "Send this to your person. {title} - {artist}",
+      "Soundtrack for us. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "two hands intertwined on a cafe table, warm window light",
+      "couple cooking together in a small kitchen, laughing",
+      "forehead touch in soft golden-hour light, {palette_word} tones",
+      "slow dance in a living room with fairy lights",
+      "two coffee cups side by side, morning light"
+    ],
+    "scene_texts": [
+      null,
+      "The small things",
+      "Every time with you",
+      [
+        "{phrase}",
+        "Our song: {title}"
+      ],
+      "Send this to them: {title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "pan_right",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "couplegoals",
+      "oursong",
+      "love"
+    ],
+    "visual_direction": "Warm, golden {mood} grade with soft highlights and close framing.",
+    "asset_requirements": [
+      "Couple footage or photos (user uploads preferred)"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "HOOK",
+      "BRIDGE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Momente în doi",
+    "description": "Montaj delicat cu mici momente de cuplu (mâini, râsete, rutine) care face piesa să sune ca „piesa noastră”.",
+    "hook_structure": "Cadru intim de detaliu, cu un text-dedicație („pentru omul care...”).",
+    "scene_structure": [
+      "Text-dedicație peste un detaliu intim",
+      "Moment mic din rutina de zi cu zi",
+      "Moment cu râsete",
+      "Dans lent sau îmbrățișare pe refren",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Imagini calde, intime",
+      "Mâini și detalii"
+    ],
+    "editing_style": "Tranziții fine prin estompare, slow motion pe refren, grading cald.",
+    "titles": [
+      "Piesa noastră: {title}",
+      "{title}, pentru doi"
+    ],
+    "hooks": [
+      "De-acum e piesa noastră: {title}",
+      "Pentru omul care face {theme} să pară simplu",
+      "Dă-i tag omului cu care ai dansa lent pe {title}"
+    ],
+    "captions": [
+      "Trimite-i asta omului tău. {title} - {artist}",
+      "Coloana noastră sonoră. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Lucrurile mărunte",
+      "De fiecare dată cu tine",
+      [
+        "{phrase}",
+        "Piesa noastră: {title}"
+      ],
+      "Trimite-i asta: {title} - {artist}"
+    ],
+    "hashtags": [
+      "cuplu",
+      "piesanoastra",
+      "dragoste"
+    ],
+    "visual_direction": "Grading cald, auriu, atmosferă de {mood}, lumini blânde și încadrare strânsă.",
+    "asset_requirements": [
+      "Imagini sau fotografii de cuplu (de preferat încărcate de utilizator)"
+    ]
+  }
+}

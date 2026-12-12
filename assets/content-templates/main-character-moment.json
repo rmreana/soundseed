@@ -1,0 +1,138 @@
+{
+  "format": {
+    "id": "main-character-moment",
+    "name": "Main character moment",
+    "description": "Slow-motion, low-angle hero shots that make the viewer feel like the lead of their own film.",
+    "compatible_moods": [
+      "confident",
+      "empowering",
+      "epic",
+      "dreamy",
+      "uplifting"
+    ],
+    "suggested_duration_s": [
+      7,
+      18
+    ],
+    "hook_structure": "'Main character energy' line over a slow-motion walk.",
+    "scene_structure": [
+      "Slow-motion walk with hook text",
+      "Low-angle hero shot",
+      "Wind / light detail",
+      "Peak moment on the chorus",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Slow-motion people shots",
+      "Backlight / golden hour"
+    ],
+    "editing_style": "Slow motion and speed ramps; hero framing; cuts on phrase starts.",
+    "audience_traits": [
+      "cinematic",
+      "transformation",
+      "lifestyle"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Main character: {title}",
+      "{title} main-character edit"
+    ],
+    "hooks": [
+      "Walking out of a bad era with {title} in my ears",
+      "Main character energy, soundtrack by {artist}",
+      "This is your sign. Play {title}."
+    ],
+    "captions": [
+      "Main-character playlist: {title} by {artist}.",
+      "Walk like this song sounds. {title}"
+    ],
+    "scene_prompts": [
+      "slow-motion walk down a sunlit street toward camera, backlit",
+      "low-angle hero shot against a blue sky",
+      "hair and coat moving in the wind, {palette_word} light",
+      "spinning in an open field at golden hour",
+      "credit frame"
+    ],
+    "scene_texts": [
+      null,
+      "Main character energy",
+      "Cue the {mood} soundtrack",
+      "This part is yours",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "zoom_out",
+      "zoom_in",
+      "pan_right",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "maincharacter",
+      "maincharacterenergy",
+      "edit"
+    ],
+    "visual_direction": "Backlit, flared golden-hour look with a confident {mood} grade.",
+    "asset_requirements": [
+      "One person in three to four hero shots (user uploads or stock)"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "DROP",
+      "HOOK"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Moment de personaj principal",
+    "description": "Cadre eroice cu încetinitorul, filmate de jos, care îl fac pe privitor să se simtă protagonistul propriului film.",
+    "hook_structure": "Un rând „energie de personaj principal” peste un mers cu încetinitorul.",
+    "scene_structure": [
+      "Mers cu încetinitorul, cu textul de deschidere",
+      "Cadru eroic filmat de jos",
+      "Detaliu cu vânt / lumină",
+      "Momentul de vârf pe refren",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Cadre cu oameni, cu încetinitorul",
+      "Contralumină / ora de aur"
+    ],
+    "editing_style": "Încetinitor și schimbări de viteză; încadrare eroică; tăieturi la începutul frazelor.",
+    "titles": [
+      "Personaj principal: {title}",
+      "Edit de personaj principal pe {title}"
+    ],
+    "hooks": [
+      "Ies dintr-o perioadă proastă cu {title} în căști",
+      "Energie de personaj principal, coloana sonoră de la {artist}",
+      "Ăsta e semnul tău. Pune {title}."
+    ],
+    "captions": [
+      "Playlist de personaj principal: {title} de {artist}.",
+      "Mergi cum sună piesa asta. {title}"
+    ],
+    "scene_texts": [
+      null,
+      "Energie de personaj principal",
+      "Pornește coloana sonoră plină de {mood}",
+      "Partea asta e a ta",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "personajprincipal",
+      "maincharacter",
+      "edit"
+    ],
+    "visual_direction": "Contralumină și reflexii de ora de aur, cu o tentă sigură pe ea, plină de {mood}.",
+    "asset_requirements": [
+      "O persoană în trei-patru cadre eroice (încărcate de utilizator sau stock)"
+    ]
+  }
+}

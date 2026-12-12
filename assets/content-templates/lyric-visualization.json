@@ -1,0 +1,148 @@
+{
+  "format": {
+    "id": "lyric-visualization",
+    "name": "Lyric visualization",
+    "description": "The song's most memorable lines typed on screen over matching imagery, made to be quoted and saved.",
+    "compatible_moods": [
+      "emotional",
+      "melancholic",
+      "romantic",
+      "nostalgic",
+      "dreamy",
+      "uplifting",
+      "sad"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "The strongest lyric line, large on screen within the first second.",
+    "scene_structure": [
+      "Key lyric line over textured background",
+      "Image that literalises the line",
+      "Next line on the beat",
+      "Visual metaphor",
+      "Song credit"
+    ],
+    "visual_requirements": [
+      "Text-friendly backgrounds",
+      "Muted textures"
+    ],
+    "editing_style": "Lyrics appear in sync with the vocal; slow motion behind, crossfades between lines.",
+    "audience_traits": [
+      "lyrics",
+      "emotional",
+      "music-fans"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title} (lyrics)",
+      "The line in {title}"
+    ],
+    "hooks": [
+      "{phrase}",
+      "This line in {title} lives in my head",
+      "Read this with {title} playing"
+    ],
+    "captions": [
+      "Which line hit you? {title} - {artist}",
+      "Lyrics to save. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "textured paper background with soft shadows, {palette_word} tones",
+      "slow-motion ink drop spreading in water",
+      "out-of-focus fairy lights behind a window",
+      "moon over calm water at night",
+      "minimal gradient background with grain"
+    ],
+    "scene_texts": [
+      null,
+      [
+        "{phrase}",
+        "A song about {theme}"
+      ],
+      "Picture this",
+      "Now say it louder",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "zoom_in",
+      "static",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "lyrics",
+      "lyricvideo",
+      "songquotes"
+    ],
+    "visual_direction": "Typography-first frames with muted {mood} textures and generous margins.",
+    "asset_requirements": [
+      "None required: lyric cards can be rendered procedurally",
+      "Optional textured stills"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "HOOK",
+      "VERSE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Versuri vizualizate",
+    "description": "Cele mai memorabile versuri ale piesei scrise pe ecran peste imagini potrivite, făcute ca să fie citate și salvate.",
+    "hook_structure": "Cel mai puternic vers, mare pe ecran, din prima secundă.",
+    "scene_structure": [
+      "Versul-cheie peste un fundal texturat",
+      "O imagine care ia versul la propriu",
+      "Următorul vers pe ritm",
+      "Metaforă vizuală",
+      "Creditul piesei"
+    ],
+    "visual_requirements": [
+      "Fundaluri pe care textul se citește ușor",
+      "Texturi estompate"
+    ],
+    "editing_style": "Versurile apar sincron cu vocea; mișcare lentă în spate, estompări între versuri.",
+    "titles": [
+      "{title} (versuri)",
+      "Versul din {title}"
+    ],
+    "hooks": [
+      "{phrase}",
+      "Versul ăsta din {title} nu-mi iese din cap",
+      "Citește asta cu {title} pornit"
+    ],
+    "captions": [
+      "Ce vers te-a lovit? {title} - {artist}",
+      "Versuri de salvat. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      [
+        "{phrase}",
+        "O piesă despre {theme}"
+      ],
+      "Imaginează-ți",
+      "Acum spune-o mai tare",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "versuri",
+      "versurimuzica",
+      "citate"
+    ],
+    "visual_direction": "Cadre construite în jurul tipografiei, cu texturi estompate, atmosferă de {mood} și margini generoase.",
+    "asset_requirements": [
+      "Nu e nevoie de nimic: cardurile cu versuri pot fi generate procedural",
+      "Opțional, poze cu texturi"
+    ]
+  }
+}

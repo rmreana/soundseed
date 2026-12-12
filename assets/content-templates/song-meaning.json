@@ -1,0 +1,144 @@
+{
+  "format": {
+    "id": "song-meaning",
+    "name": "What this song is about",
+    "description": "Artist-voice or fan-voice explainer that reveals the story behind the lyrics over evocative imagery.",
+    "compatible_moods": [
+      "emotional",
+      "melancholic",
+      "nostalgic",
+      "romantic",
+      "uplifting"
+    ],
+    "suggested_duration_s": [
+      12,
+      25
+    ],
+    "hook_structure": "'This song is about...' text that promises a reveal.",
+    "scene_structure": [
+      "'This song is about...' opener",
+      "Context image",
+      "The key lyric",
+      "What it means now",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Evocative imagery",
+      "Readable text cards"
+    ],
+    "editing_style": "Measured pacing; text paced to be read; crossfades.",
+    "audience_traits": [
+      "lyrics",
+      "storytelling",
+      "music-fans"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "What {title} is really about",
+      "The meaning of {title}"
+    ],
+    "hooks": [
+      "{title} is about {theme}",
+      "Nobody knows what {title} is really about",
+      "The story behind the line in {title}"
+    ],
+    "captions": [
+      "Now listen again. {title} - {artist}",
+      "Every lyric has a story. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "notebook with handwritten lyrics and crossed-out lines",
+      "old photograph in soft focus, warm light",
+      "typed lyric line on textured {palette_word} paper",
+      "window light falling across an empty chair",
+      "credit frame"
+    ],
+    "scene_texts": [
+      null,
+      "Here's the backstory",
+      [
+        "{phrase}",
+        "The line that says it all"
+      ],
+      "What it means to me now",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "pan_right",
+      "static",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "songmeaning",
+      "storytime",
+      "lyrics"
+    ],
+    "visual_direction": "Paper and film textures, intimate {mood} grade, generous text space.",
+    "asset_requirements": [
+      "None required: text cards and textures can be rendered procedurally"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "VERSE",
+      "BRIDGE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Despre ce e piesa asta",
+    "description": "Explicație cu vocea artistului sau a unui fan, care dezvăluie povestea din spatele versurilor peste imagini evocatoare.",
+    "hook_structure": "Text de tipul „Piesa asta e despre...” care promite o dezvăluire.",
+    "scene_structure": [
+      "Deschidere „Piesa asta e despre...”",
+      "Imagine de context",
+      "Versul-cheie",
+      "Ce înseamnă acum",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Imagini evocatoare",
+      "Cartonașe cu text ușor de citit"
+    ],
+    "editing_style": "Ritm așezat; textul stă destul cât să fie citit; tranziții prin estompare.",
+    "titles": [
+      "Despre ce e, de fapt, {title}",
+      "Ce înseamnă {title}"
+    ],
+    "hooks": [
+      "{title} e despre {theme}",
+      "Nimeni nu știe despre ce e, de fapt, {title}",
+      "Povestea din spatele unui vers din {title}"
+    ],
+    "captions": [
+      "Acum ascult-o din nou. {title} - {artist}",
+      "Fiecare vers are o poveste. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Uite povestea din spate",
+      [
+        "{phrase}",
+        "Versul care spune tot"
+      ],
+      "Ce înseamnă pentru mine acum",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "povesteapiesei",
+      "versuri",
+      "storytime"
+    ],
+    "visual_direction": "Texturi de hârtie și de film, culori intime pline de {mood}, mult spațiu pentru text.",
+    "asset_requirements": [
+      "Nimic obligatoriu: cartonașele cu text și texturile pot fi generate procedural"
+    ]
+  }
+}

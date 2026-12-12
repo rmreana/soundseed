@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "night-drive",
+    "name": "Night drive",
+    "description": "Moody car-window footage of city lights at night; the song as the soundtrack of a solo drive.",
+    "compatible_moods": [
+      "melancholic",
+      "dreamy",
+      "chill",
+      "dark",
+      "nostalgic",
+      "mysterious"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "City lights streaking past with a quiet line ('driving with no destination').",
+    "scene_structure": [
+      "Windshield view with quiet line",
+      "Streetlights streaking",
+      "Dashboard glow detail",
+      "Empty road on the chorus",
+      "Fade into the dark"
+    ],
+    "visual_requirements": [
+      "Night city or highway footage",
+      "Bokeh and light streaks"
+    ],
+    "editing_style": "Slow, continuous motion; minimal cuts; gentle crossfades.",
+    "audience_traits": [
+      "chill",
+      "emotional",
+      "aesthetic"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title}, 2am drive",
+      "Night drive: {title}"
+    ],
+    "hooks": [
+      "2am, empty roads, {title} on repeat",
+      "Songs for driving with no destination: {title}",
+      "Drive until {theme} makes sense"
+    ],
+    "captions": [
+      "Night-drive playlist: {title} by {artist}.",
+      "Windows down. {title} - {artist}"
+    ],
+    "scene_prompts": [
+      "windshield view of a highway at night with streetlights streaking, {palette_word} glow",
+      "bokeh city lights through a rain-speckled car window",
+      "dashboard glow and a hand on the steering wheel",
+      "empty road disappearing into darkness under orange lights",
+      "tail lights fading into fog"
+    ],
+    "scene_texts": [
+      null,
+      "No destination",
+      "Just the road and {title}",
+      [
+        "{phrase}",
+        "Thinking about {theme}"
+      ],
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "pan_left",
+      "pan_right",
+      "zoom_in",
+      "zoom_in",
+      "zoom_out"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "nightdrive",
+      "latenight",
+      "drivingmusic"
+    ],
+    "visual_direction": "Deep night blues and sodium oranges, light streaks, {mood} atmosphere.",
+    "asset_requirements": [
+      "Night driving or city-light footage (procedural light streaks work)"
+    ],
+    "preferred_segments": [
+      "VERSE",
+      "CHORUS",
+      "OUTRO"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Drum cu mașina noaptea",
+    "description": "Imagini atmosferice cu luminile orașului văzute prin geamul mașinii, noaptea; piesa devine coloana sonoră a unui drum de unul singur.",
+    "hook_structure": "Lumini de oraș care trec în viteză, cu un rând liniștit („conduc fără destinație”).",
+    "scene_structure": [
+      "Parbrizul, cu un rând liniștit",
+      "Lumini de stradă care se scurg",
+      "Detaliu cu bordul luminat",
+      "Drum gol pe refren",
+      "Dispariție lentă în întuneric"
+    ],
+    "visual_requirements": [
+      "Imagini de noapte din oraș sau de pe autostradă",
+      "Bokeh și dâre de lumină"
+    ],
+    "editing_style": "Mișcare lentă și continuă; tăieturi puține; tranziții fine prin estompare.",
+    "titles": [
+      "{title}, drum la 2 noaptea",
+      "Drum de noapte: {title}"
+    ],
+    "hooks": [
+      "2 noaptea, drumuri goale, {title} pe repeat",
+      "Piese pentru drumuri fără destinație: {title}",
+      "Conduc până când {theme} capătă sens"
+    ],
+    "captions": [
+      "Playlist de drum noaptea: {title} de {artist}.",
+      "Geamurile coborâte. {title} - {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Fără destinație",
+      "Doar drumul și {title}",
+      [
+        "{phrase}",
+        "Mă gândesc la {theme}"
+      ],
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "drumdenoapte",
+      "noaptetarziu",
+      "muzicapentrudrum"
+    ],
+    "visual_direction": "Albastru adânc de noapte și portocaliu de felinar, dâre de lumină, atmosferă de {mood}.",
+    "asset_requirements": [
+      "Imagini cu condus noaptea sau lumini de oraș (merg și dârele de lumină procedurale)"
+    ]
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "format": {
+    "id": "focus-session",
+    "name": "Focus session",
+    "description": "Calm study/work-with-me scene that offers the song as a soundtrack for focus or winding down.",
+    "compatible_moods": [
+      "calm",
+      "chill",
+      "dreamy",
+      "melancholic"
+    ],
+    "suggested_duration_s": [
+      10,
+      25
+    ],
+    "hook_structure": "'Study with me' style text with a time or task label.",
+    "scene_structure": [
+      "Desk setup with task label",
+      "Hands working detail",
+      "Window / weather detail",
+      "Small reward moment",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Cozy desk or room setup",
+      "Soft lamp light"
+    ],
+    "editing_style": "Very slow motion; long holds; almost no cuts.",
+    "audience_traits": [
+      "chill",
+      "aesthetic",
+      "lifestyle"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Focus with {title}",
+      "Study session: {title}"
+    ],
+    "hooks": [
+      "Study with me, {title} edition",
+      "Twenty minutes of focus, starting now",
+      "For when your brain needs {mood}"
+    ],
+    "captions": [
+      "Add to your focus playlist. {title} - {artist}",
+      "Quiet hours with {title} by {artist}."
+    ],
+    "scene_prompts": [
+      "cozy desk with a lamp, notebook and laptop at night",
+      "close-up of a pen writing in a notebook, warm light",
+      "rain on a window with blurred city behind, {palette_word} tones",
+      "cup of tea with steam next to an open book",
+      "credit frame"
+    ],
+    "scene_texts": [
+      null,
+      "Phone away. Head down.",
+      "Focus mode: {mood}",
+      "Small win.",
+      "Study soundtrack: {title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "zoom_in",
+      "static",
+      "zoom_in",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "studywithme",
+      "focus",
+      "lofi"
+    ],
+    "visual_direction": "Cozy lamp-lit {mood} tones, soft focus, minimal motion.",
+    "asset_requirements": [
+      "Desk or cozy-room footage (procedural textures work)"
+    ],
+    "preferred_segments": [
+      "VERSE",
+      "INTRO",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "low"
+    ]
+  },
+  "ro": {
+    "name": "Sesiune de concentrare",
+    "description": "Scenă liniștită de tip „învață/lucrează cu mine”, în care piesa devine fundalul pentru concentrare sau relaxare.",
+    "hook_structure": "Text în stil „învață cu mine”, cu o oră sau o sarcină afișată.",
+    "scene_structure": [
+      "Biroul pregătit, cu sarcina afișată",
+      "Detaliu cu mâinile la lucru",
+      "Detaliu cu geamul / vremea de afară",
+      "Un mic moment de răsplată",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Birou sau cameră primitoare",
+      "Lumină caldă de veioză"
+    ],
+    "editing_style": "Mișcare foarte lentă; cadre lungi; aproape fără tăieturi.",
+    "titles": [
+      "Concentrare cu {title}",
+      "Sesiune de învățat: {title}"
+    ],
+    "hooks": [
+      "Învață cu mine, ediția {title}",
+      "Douăzeci de minute de concentrare, de acum",
+      "Pentru când mintea ta are nevoie de {mood}"
+    ],
+    "captions": [
+      "Adaug-o în playlistul de concentrare. {title} - {artist}",
+      "Ore liniștite cu {title} de {artist}."
+    ],
+    "scene_texts": [
+      null,
+      "Telefonul deoparte. Capul în carte.",
+      "Mod concentrare: {mood}",
+      "Mică victorie.",
+      "Coloana sonoră pentru învățat: {title} - {artist}"
+    ],
+    "hashtags": [
+      "invatacumine",
+      "concentrare",
+      "lofi"
+    ],
+    "visual_direction": "Tonuri calde de veioză, atmosferă de {mood}, focalizare moale, mișcare minimă.",
+    "asset_requirements": [
+      "Imagini cu un birou sau o cameră primitoare (merg și texturile procedurale)"
+    ]
+  }
+}

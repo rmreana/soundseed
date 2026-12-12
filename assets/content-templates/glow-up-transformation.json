@@ -1,0 +1,140 @@
+{
+  "format": {
+    "id": "glow-up-transformation",
+    "name": "Glow-up transformation",
+    "description": "Before-and-after transformation (style, room, self) with the change landing on the beat drop.",
+    "compatible_moods": [
+      "confident",
+      "empowering",
+      "energetic",
+      "uplifting",
+      "epic"
+    ],
+    "suggested_duration_s": [
+      6,
+      15
+    ],
+    "hook_structure": "'Before' frame with text promising the change.",
+    "scene_structure": [
+      "'Before' frame with promise text",
+      "Process montage",
+      "Beat-drop transformation",
+      "'After' hero frame",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Matched before/after framing",
+      "Bright after-lighting"
+    ],
+    "editing_style": "Hidden transition (hand swipe, jump) on the drop; hold the after.",
+    "audience_traits": [
+      "transformation",
+      "lifestyle",
+      "high-energy"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Glow-up to {title}",
+      "{title} transformation"
+    ],
+    "hooks": [
+      "Before {title} vs. after {title}",
+      "Watch the glow-up land on the drop",
+      "From {theme} to main character"
+    ],
+    "captions": [
+      "Glow-up season. {title} - {artist}",
+      "Your sign to start the glow-up. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "messy room or plain outfit in flat dull light, before shot",
+      "quick process shots: brushes, hangers, paint rollers",
+      "hand swipe across camera lens transition, motion blur",
+      "same framing transformed, bright {palette_word} light, confident pose",
+      "clean credit frame"
+    ],
+    "scene_texts": [
+      null,
+      "The process",
+      "Watch the drop",
+      "After",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "pan_right",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "glowup",
+      "transformation",
+      "beforeandafter"
+    ],
+    "visual_direction": "Dull muted 'before' grade switching to a vivid {mood} 'after' grade.",
+    "asset_requirements": [
+      "Matched before/after shots",
+      "Two to three process shots"
+    ],
+    "preferred_segments": [
+      "DROP",
+      "BUILD_UP",
+      "HOOK"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Transformare glow-up",
+    "description": "Transformare înainte-și-după (stil, cameră, tu) în care schimbarea pică fix pe drop.",
+    "hook_structure": "Cadru „înainte”, cu un text care promite schimbarea.",
+    "scene_structure": [
+      "Cadru „înainte”, cu textul-promisiune",
+      "Montaj cu procesul",
+      "Transformarea pe drop",
+      "Cadrul final „după”",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Același încadrament înainte și după",
+      "Lumină puternică pe „după”"
+    ],
+    "editing_style": "Tranziție ascunsă (mână peste cameră, săritură) pe drop; cadrul „după” ținut mai mult.",
+    "titles": [
+      "Glow-up pe {title}",
+      "Transformare pe {title}"
+    ],
+    "hooks": [
+      "Înainte de {title} vs. după {title}",
+      "Uită-te cum pică glow-up-ul pe drop",
+      "De la {theme} la personaj principal"
+    ],
+    "captions": [
+      "Sezonul de glow-up. {title} - {artist}",
+      "Ăsta e semnul să începi glow-up-ul. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Procesul",
+      "Fii atent la drop",
+      "După",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "glowup",
+      "transformare",
+      "inainteside"
+    ],
+    "visual_direction": "Culori șterse și terne pe „înainte”, care trec într-un „după” viu, plin de {mood}.",
+    "asset_requirements": [
+      "Cadre înainte/după cu același încadrament",
+      "Două-trei cadre cu procesul"
+    ]
+  }
+}

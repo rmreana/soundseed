@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "golden-hour",
+    "name": "Golden hour",
+    "description": "Sunset-soaked montage that pairs the song with the warmth of the last light of the day.",
+    "compatible_moods": [
+      "uplifting",
+      "dreamy",
+      "romantic",
+      "nostalgic",
+      "happy",
+      "chill"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "Sun-flare frame with a short line about the moment ('this light, this song').",
+    "scene_structure": [
+      "Sun-flare opener with line",
+      "Silhouettes against the sky",
+      "Warm detail close-up",
+      "Sun touching the horizon on the chorus",
+      "Blue-hour credit"
+    ],
+    "visual_requirements": [
+      "Sunset footage",
+      "Lens flares and silhouettes"
+    ],
+    "editing_style": "Gentle pans following the light; crossfades; hold the horizon.",
+    "audience_traits": [
+      "aesthetic",
+      "romantic",
+      "travel"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title} at golden hour",
+      "Sunset with {title}"
+    ],
+    "hooks": [
+      "This light, this song: {title}",
+      "Golden hour hits different with {title}",
+      "Watching the sun go down to {title}"
+    ],
+    "captions": [
+      "Chasing sunsets with {title} by {artist}.",
+      "Golden hour playlist: {title}"
+    ],
+    "scene_prompts": [
+      "sun flare through tall grass at golden hour",
+      "silhouettes of friends against an orange sky",
+      "warm close-up of a face in sunset light, {palette_word} tones",
+      "sun touching the sea horizon, wide shot",
+      "blue-hour sky with first stars"
+    ],
+    "scene_texts": [
+      null,
+      "Chasing the last light",
+      "Warm and {mood}",
+      [
+        "{phrase}",
+        "This song sounds like sunset"
+      ],
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "pan_right",
+      "zoom_out",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "goldenhour",
+      "sunset",
+      "summervibes"
+    ],
+    "visual_direction": "Warm amber-to-violet {mood} gradient palette with flares.",
+    "asset_requirements": [
+      "Sunset footage or stills (procedural gradients work)"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "OUTRO",
+      "BRIDGE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Ora de aur",
+    "description": "Montaj scăldat în lumina apusului, care leagă piesa de căldura ultimei lumini a zilei.",
+    "hook_structure": "Cadru cu soarele în obiectiv și un rând scurt despre moment („lumina asta, piesa asta”).",
+    "scene_structure": [
+      "Deschidere cu soarele în obiectiv și un rând scurt",
+      "Siluete pe fundalul cerului",
+      "Prim-plan cald, de detaliu",
+      "Soarele atinge orizontul pe refren",
+      "Credit la ora albastră"
+    ],
+    "visual_requirements": [
+      "Imagini cu apusul",
+      "Reflexii de lumină și siluete"
+    ],
+    "editing_style": "Panoramări line care urmăresc lumina; tranziții prin estompare; orizontul ținut în cadru.",
+    "titles": [
+      "{title} la ora de aur",
+      "Apus cu {title}"
+    ],
+    "hooks": [
+      "Lumina asta, piesa asta: {title}",
+      "Ora de aur se simte altfel cu {title}",
+      "Mă uit la apus pe {title}"
+    ],
+    "captions": [
+      "Alergând după apusuri cu {title} de {artist}.",
+      "Playlist de ora de aur: {title}"
+    ],
+    "scene_texts": [
+      null,
+      "După ultima lumină",
+      "Cald și plin de {mood}",
+      [
+        "{phrase}",
+        "Piesa asta sună a apus"
+      ],
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "oradeaur",
+      "apus",
+      "vibedevara"
+    ],
+    "visual_direction": "Paletă caldă în degrade de la chihlimbar la violet, cu reflexii de lumină și atmosferă de {mood}.",
+    "asset_requirements": [
+      "Imagini sau poze cu apusul (merg și degradeurile procedurale)"
+    ]
+  }
+}

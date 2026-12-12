@@ -1,0 +1,147 @@
+{
+  "format": {
+    "id": "emotional-storytelling",
+    "name": "Emotional storytelling",
+    "description": "A short three-act emotional arc (before, rupture, after) carried by on-screen narration.",
+    "compatible_moods": [
+      "melancholic",
+      "sad",
+      "emotional",
+      "nostalgic",
+      "uplifting",
+      "romantic"
+    ],
+    "suggested_duration_s": [
+      10,
+      25
+    ],
+    "hook_structure": "Open on a quiet line of narration that promises a story ('I never told anyone this...').",
+    "scene_structure": [
+      "Narration line over a still establishing image",
+      "Memory shot that shows what was lost or found",
+      "Turning point timed to the chorus",
+      "Resolution image",
+      "Song credit with the key lyric"
+    ],
+    "visual_requirements": [
+      "Soft, cinematic stills or footage",
+      "Consistent colour grade"
+    ],
+    "editing_style": "Slow crossfades, long holds, text that types on line by line.",
+    "audience_traits": [
+      "emotional",
+      "storytelling",
+      "relatable"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "A story about {theme}",
+      "{title}: the story version"
+    ],
+    "hooks": [
+      "I didn't understand {title} until {theme} happened to me",
+      "This song is for anyone still healing from {theme}",
+      "Some songs find you exactly when you need them"
+    ],
+    "captions": [
+      "Everyone has a song that feels like their story. This is mine. {title} - {artist}",
+      "Save this for the day you need it. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "empty bench at dusk in a park, long shadows, quiet atmosphere",
+      "old polaroid photos spread on a wooden table, warm side light",
+      "person walking alone on a long road at golden hour, wide shot",
+      "sunrise through curtains in a bedroom, hopeful light",
+      "close-up of handwritten note, {palette_word} tones"
+    ],
+    "scene_texts": [
+      null,
+      [
+        "{phrase}",
+        "It started with {theme}"
+      ],
+      "Then everything changed",
+      "Still here.",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "pan_right",
+      "zoom_out",
+      "zoom_in",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "storytime",
+      "emotional",
+      "healing"
+    ],
+    "visual_direction": "Cinematic, soft-focus {mood} grade with lots of negative space for narration.",
+    "asset_requirements": [
+      "Four to five atmospheric stills or clips with a consistent grade",
+      "Optional personal photos"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "BRIDGE",
+      "VERSE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Poveste emoționantă",
+    "description": "Un scurt arc emoțional în trei acte (înainte, ruptură, după), purtat de narațiunea de pe ecran.",
+    "hook_structure": "Deschidere cu un rând liniștit de narațiune care promite o poveste („n-am spus nimănui asta...”).",
+    "scene_structure": [
+      "Rând de narațiune peste o imagine statică de ansamblu",
+      "Amintire care arată ce s-a pierdut sau s-a găsit",
+      "Punct de cotitură pe refren",
+      "Imaginea de final, a împăcării",
+      "Creditul piesei, cu versul-cheie"
+    ],
+    "visual_requirements": [
+      "Imagini sau filmări delicate, cinematice",
+      "Grading de culoare consecvent"
+    ],
+    "editing_style": "Tranziții lente prin estompare, cadre ținute mult, text care apare rând cu rând.",
+    "titles": [
+      "O poveste despre {theme}",
+      "{title}: varianta poveste"
+    ],
+    "hooks": [
+      "N-am înțeles {title} până n-am trăit {theme}",
+      "Piesa asta e pentru cine încă se vindecă după {theme}",
+      "Unele piese te găsesc exact când ai nevoie de ele"
+    ],
+    "captions": [
+      "Fiecare are o piesă care sună ca povestea lui. Asta e a mea. {title} - {artist}",
+      "Salvează-l pentru ziua în care o să ai nevoie. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      [
+        "{phrase}",
+        "Totul a început cu {theme}"
+      ],
+      "Apoi totul s-a schimbat",
+      "Încă aici.",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "poveste",
+      "emotii",
+      "vindecare"
+    ],
+    "visual_direction": "Grading cinematic, cu focus moale și atmosferă de {mood}, plus mult spațiu liber pentru narațiune.",
+    "asset_requirements": [
+      "Patru-cinci imagini sau clipuri atmosferice, cu grading consecvent",
+      "Fotografii personale, opțional"
+    ]
+  }
+}

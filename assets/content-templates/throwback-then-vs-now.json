@@ -1,0 +1,138 @@
+{
+  "format": {
+    "id": "throwback-then-vs-now",
+    "name": "Then vs. now",
+    "description": "Side-by-side or sequential throwback comparisons that land the 'now' on the chorus.",
+    "compatible_moods": [
+      "nostalgic",
+      "uplifting",
+      "happy",
+      "emotional",
+      "empowering"
+    ],
+    "suggested_duration_s": [
+      8,
+      18
+    ],
+    "hook_structure": "'Then' label over an old photo, promising the contrast.",
+    "scene_structure": [
+      "'Then' photo with label",
+      "Second 'then' memory",
+      "Chorus switch to 'now'",
+      "Second 'now' moment",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Paired old/new images",
+      "Matching compositions where possible"
+    ],
+    "editing_style": "Hard switch from muted 'then' to vivid 'now' on the chorus downbeat.",
+    "audience_traits": [
+      "nostalgia",
+      "transformation",
+      "friendship"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Then vs. now, scored by {title}",
+      "{title}: then and now"
+    ],
+    "hooks": [
+      "Then vs. now, but {title} is playing",
+      "Little me would never believe this",
+      "How it started vs. how it's going"
+    ],
+    "captions": [
+      "How far you've come. {title} - {artist}",
+      "Then / now. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "faded childhood-style photo with white border, muted colour",
+      "old school hallway snapshot, VHS texture",
+      "same location today in vivid {palette_word} colour",
+      "confident present-day portrait, clean light",
+      "credit frame"
+    ],
+    "scene_texts": [
+      null,
+      "Then, again",
+      "Now",
+      "Still now",
+      "Then vs. now: {title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "pan_left",
+      "zoom_out",
+      "zoom_in",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "thenvsnow",
+      "throwback",
+      "glowup"
+    ],
+    "visual_direction": "Faded VHS 'then' frames against crisp {mood} 'now' frames.",
+    "asset_requirements": [
+      "Two old photos and two recent ones (user uploads preferred)"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "BUILD_UP",
+      "HOOK"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Atunci vs. acum",
+    "description": "Comparații throwback, una lângă alta sau pe rând, în care „acum” cade pe refren.",
+    "hook_structure": "Eticheta „Atunci” peste o poză veche, care promite contrastul.",
+    "scene_structure": [
+      "Poza de „atunci”, cu etichetă",
+      "A doua amintire de „atunci”",
+      "Trecerea la „acum” pe refren",
+      "Al doilea moment de „acum”",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Perechi de imagini vechi/noi",
+      "Compoziții asemănătoare, unde se poate"
+    ],
+    "editing_style": "Trecere bruscă de la „atunci” în culori stinse la „acum” în culori vii, pe primul timp al refrenului.",
+    "titles": [
+      "Atunci vs. acum, pe {title}",
+      "{title}: atunci și acum"
+    ],
+    "hooks": [
+      "Atunci vs. acum, dar pe fundal e {title}",
+      "Eu de mic n-aș fi crezut asta",
+      "Cum a început vs. cum merge acum"
+    ],
+    "captions": [
+      "Uite cât de departe ai ajuns. {title} - {artist}",
+      "Atunci / acum. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Tot atunci",
+      "Acum",
+      "Tot acum",
+      "Atunci vs. acum: {title} - {artist}"
+    ],
+    "hashtags": [
+      "atuncivsacum",
+      "throwback",
+      "glowup"
+    ],
+    "visual_direction": "Cadre „atunci” decolorate, ca pe VHS, în contrast cu cadre „acum” clare, pline de {mood}.",
+    "asset_requirements": [
+      "Două poze vechi și două recente (de preferat încărcate de tine)"
+    ]
+  }
+}

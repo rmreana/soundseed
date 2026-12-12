@@ -1,0 +1,41 @@
+# secrets / local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+# runtime data
+data/*
+!data/.gitkeep
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# node
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+# agents / tooling
+.worktrees/
+.DS_Store
+*.log
+# media / databases anywhere (F-020); small intentional fixtures are whitelisted
+*.mp4
+*.mov
+*.m4a
+*.mp3
+*.wav
+*.webm
+*.db
+*.sqlite*
+*.db-wal
+*.db-shm
+.coverage
+htmlcov/
+!assets/demo/*.wav
+apps/web/AGENTS.md

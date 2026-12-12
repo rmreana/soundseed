@@ -1,0 +1,148 @@
+{
+  "format": {
+    "id": "travel-memories",
+    "name": "Travel memories",
+    "description": "Postcard-style travel montage that turns trips into a feeling, with the song as the journey's soundtrack.",
+    "compatible_moods": [
+      "uplifting",
+      "dreamy",
+      "chill",
+      "happy",
+      "epic",
+      "nostalgic"
+    ],
+    "suggested_duration_s": [
+      10,
+      25
+    ],
+    "hook_structure": "Place-name text over the most breathtaking frame.",
+    "scene_structure": [
+      "Destination title over hero landscape",
+      "In-transit shot",
+      "Local detail",
+      "Moment of awe",
+      "Departure / looking back",
+      "Song credit"
+    ],
+    "visual_requirements": [
+      "Landscapes and travel details",
+      "Golden-hour light"
+    ],
+    "editing_style": "Smooth pans and slow zooms; cuts land on phrase starts.",
+    "audience_traits": [
+      "travel",
+      "aesthetic",
+      "lifestyle"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Somewhere with {title}",
+      "Travel diary: {title}"
+    ],
+    "hooks": [
+      "Take me back, {title} edition",
+      "Places that sound like {title}",
+      "If {theme} were a place"
+    ],
+    "captions": [
+      "Where would you go with this song? {title} - {artist}",
+      "Saving this for my next trip. {title}"
+    ],
+    "scene_prompts": [
+      "aerial coastline with turquoise water, golden hour",
+      "train window with countryside blurring past, reflection",
+      "close-up of street food in a market, steam, {palette_word} tones",
+      "person standing at a mountain viewpoint, wide shot",
+      "airport window at dusk with a plane taking off",
+      "postcard-style title frame"
+    ],
+    "scene_texts": [
+      null,
+      "On the way",
+      "The little details",
+      "This view",
+      "Looking back",
+      "Travel soundtrack: {title} - {artist}"
+    ],
+    "motions": [
+      "pan_right",
+      "pan_left",
+      "zoom_in",
+      "zoom_out",
+      "pan_right",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "travel",
+      "wanderlust",
+      "traveldiary"
+    ],
+    "visual_direction": "Sun-drenched postcard look with a {mood} grade and wide horizons.",
+    "asset_requirements": [
+      "Travel landscapes or clips",
+      "One person-in-landscape shot"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "VERSE",
+      "BRIDGE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Amintiri din călătorii",
+    "description": "Montaj de călătorie în stil de carte poștală, care transformă drumurile într-o stare, cu piesa drept coloană sonoră.",
+    "hook_structure": "Numele locului scris peste cel mai spectaculos cadru.",
+    "scene_structure": [
+      "Numele destinației peste peisajul principal",
+      "Cadru de pe drum",
+      "Detaliu local",
+      "Moment care îți taie respirația",
+      "Plecarea / privirea înapoi",
+      "Numele piesei"
+    ],
+    "visual_requirements": [
+      "Peisaje și detalii de călătorie",
+      "Lumină de golden hour"
+    ],
+    "editing_style": "Panoramări line și zoom-uri lente; tăieturile cad la începutul frazelor muzicale.",
+    "titles": [
+      "Undeva, cu {title}",
+      "Jurnal de călătorie: {title}"
+    ],
+    "hooks": [
+      "Du-mă înapoi, ediția {title}",
+      "Locuri care sună ca {title}",
+      "Dacă {theme} ar fi un loc"
+    ],
+    "captions": [
+      "Unde ai pleca pe piesa asta? {title} - {artist}",
+      "O păstrez pentru următoarea călătorie. {title}"
+    ],
+    "scene_texts": [
+      null,
+      "Pe drum",
+      "Detaliile mărunte",
+      "Priveliștea asta",
+      "Privind înapoi",
+      "Coloana sonoră a călătoriei: {title} - {artist}"
+    ],
+    "hashtags": [
+      "calatorii",
+      "jurnaldecalatorie",
+      "vacanta"
+    ],
+    "visual_direction": "Aspect de carte poștală scăldată în soare, culori pline de {mood} și orizonturi largi.",
+    "asset_requirements": [
+      "Peisaje sau clipuri din călătorii",
+      "Un cadru cu o persoană în peisaj"
+    ]
+  }
+}

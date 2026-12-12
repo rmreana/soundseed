@@ -1,0 +1,128 @@
+"""Backend wiring for Google Gemini (config, spend guard, notices, generation summary). No network."""
+from __future__ import annotations
+
+import io
+import logging
+import types
+
+import pytest
+from app.api.system import build_notices
+from app.config import Settings, build_engine_settings
+from app.security.spend import DbSpendGuard
+from app.services.campaigns.pipeline import generation_summary
+from app.utils.logging import setup_logging
+from soundseed_contracts.engines import EngineError
+from soundseed_contracts.enums import AssetSource, Capability, ProviderMode
+from soundseed_contracts.models import ProviderCapability, UsedAsset
+
+from .conftest import make_settings
+from .test_config_spend_storage import _guard_env
+
+GEMINI_FAKE = "gk" + "Z8" * 19  # dummy 40-char value; never sent anywhere
+
+
+def test_env_is_read_into_engine_settings(tmp_path, monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", GEMINI_FAKE)
+    monkeypatch.setenv("GEMINI_TEXT_MODEL", " gemini-text-x ")
+    monkeypatch.setenv("GEMINI_IMAGE_MODEL", "gemini-3.1-flash-image")
+    monkeypatch.setenv("MAX_AI_IMAGES_PER_VIDEO", "3")
+    monkeypatch.setenv("LLM_PROVIDER", "Gemini")
+    monkeypatch.setenv("IMAGE_PROVIDER", "gemini")
+    s = Settings(_env_file=None, app_env="test", database_url=f"sqlite:///{tmp_path}/j.db",
+                 storage_path=str(tmp_path / "st"))
+    es = build_engine_settings(s)
+    assert es.llm_provider == "gemini" and es.image_provider == "gemini"
+    assert es.gemini_api_key is not None and es.gemini_api_key.get_secret_value() == GEMINI_FAKE
+    assert es.gemini_text_model == "gemini-text-x" and es.gemini_image_model == "gemini-3.1-flash-image"
+    assert es.max_ai_images_per_video == 3
+    assert GEMINI_FAKE in s.secret_values()
+    assert GEMINI_FAKE not in repr(s) and GEMINI_FAKE not in repr(es)
+
+
+def test_placeholder_key_and_empty_models_mean_defaults(tmp_path):
+    s = make_settings(tmp_path, gemini_api_key="YOUR_GEMINI_API_KEY")
+    es = build_engine_settings(s)
+    assert es.gemini_api_key is None and es.gemini_text_model == "" and es.gemini_image_model == ""
+    assert es.max_ai_images_per_video == 6
+
+
+def test_ai_image_cap_is_bounded(tmp_path):
+    with pytest.raises(ValueError):
+        make_settings(tmp_path, max_ai_images_per_video=500)
+
+
+def test_gemini_key_is_redacted_from_logs():
+    buf = io.StringIO()
+    setup_logging("INFO", (GEMINI_FAKE,))
+    root = logging.getLogger("soundseed")
+    handler = root.handlers[-1]
+    old = handler.stream
+    handler.stream = buf
+    try:
+        logging.getLogger("soundseed.test").info("calling with %s", GEMINI_FAKE, extra={"hdr": f"x-goog-api-key: {GEMINI_FAKE}"})
+    finally:
+        handler.stream = old
+    assert GEMINI_FAKE not in buf.getvalue() and "[REDACTED]" in buf.getvalue()
+
+
+def _gemini_env(tmp_path, **kw):
+    base = {"llm_provider": "demo", "image_provider": "gemini", "gemini_api_key": GEMINI_FAKE,
+            "anthropic_api_key": None}
+    base.update(kw)
+    return _guard_env(tmp_path, **base)
+
+
+def test_spend_guard_enables_gemini_per_capability(tmp_path):
+    s, sf, cid = _gemini_env(tmp_path)
+    g = DbSpendGuard(sf, s, cid)
+    g.authorize(capability="image", provider="gemini", estimated_cost_usd=0.04)
+    with pytest.raises(EngineError):  # LLM not selected for gemini
+        g.authorize(capability="llm", provider="gemini", estimated_cost_usd=0.04)
+    with pytest.raises(EngineError):  # unknown capability
+        g.authorize(capability="video", provider="gemini", estimated_cost_usd=0.04)
+
+
+def test_spend_guard_gemini_llm_only(tmp_path):
+    s, sf, cid = _gemini_env(tmp_path, llm_provider="gemini", image_provider="local")
+    g = DbSpendGuard(sf, s, cid)
+    g.authorize(capability="llm", provider="gemini", estimated_cost_usd=0.01)
+    with pytest.raises(EngineError):
+        g.authorize(capability="image", provider="gemini", estimated_cost_usd=0.04)
+
+
+@pytest.mark.parametrize("kw", [{"demo_mode": True}, {"gemini_api_key": "REPLACE_WITH_KEY"},
+                                {"allow_paid_generation": False}])
+def test_spend_guard_denies_gemini(tmp_path, kw):
+    s, sf, cid = _gemini_env(tmp_path, **kw)
+    with pytest.raises(EngineError) as ei:
+        DbSpendGuard(sf, s, cid).authorize(capability="image", provider="gemini", estimated_cost_usd=0.04)
+    assert ei.value.code == "spend_limit"
+
+
+def _rt(**kw):
+    return types.SimpleNamespace(settings=types.SimpleNamespace(demo_mode=False, paid_generation_enabled=True, **kw))
+
+
+def _cap(cap, provider, mode, available=True):
+    return ProviderCapability(capability=cap, provider=provider, mode=mode, available=available, paid=True)
+
+
+def test_notices_truthful_for_gemini():
+    caps = [_cap(Capability.IMAGE, "gemini", ProviderMode.LIVE), _cap(Capability.LLM, "gemini", ProviderMode.LIVE)]
+    notes = " | ".join(build_notices(_rt(), caps))
+    assert "Scene images are generated by Google Gemini" in notes
+    assert "Concepts are written by Google Gemini" in notes
+    assert "no AI image" not in notes and "DEMO_TEMPLATE" not in notes
+
+    off = [_cap(Capability.IMAGE, "gemini", ProviderMode.DISABLED, available=False)]
+    notes = " | ".join(build_notices(_rt(), off))
+    assert "Google Gemini" not in notes and "no AI image or video generation is used" in notes
+
+
+def test_generation_summary_reflects_ai_images():
+    ai = UsedAsset(scene_index=0, source=AssetSource.AI_IMAGE, provider="gemini", license="AI-generated")
+    proc = UsedAsset(scene_index=1, source=AssetSource.LOCAL_PROCEDURAL, provider="local-procedural", license="x")
+    assert generation_summary([ai]) == "AI-generated images (Google Gemini) + local FFmpeg"
+    mixed = generation_summary([ai, proc])
+    assert "Google Gemini" in mixed and "no generative AI" not in mixed
+    assert "Gemini" not in generation_summary([proc]) and "no generative AI" in generation_summary([proc])

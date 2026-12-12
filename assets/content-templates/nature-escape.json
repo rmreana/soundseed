@@ -1,0 +1,136 @@
+{
+  "format": {
+    "id": "nature-escape",
+    "name": "Nature escape",
+    "description": "Expansive nature visuals (forest, ocean, mountains) that give the song room to breathe.",
+    "compatible_moods": [
+      "calm",
+      "uplifting",
+      "dreamy",
+      "epic",
+      "chill"
+    ],
+    "suggested_duration_s": [
+      10,
+      25
+    ],
+    "hook_structure": "Vast landscape with a one-line invitation ('breathe').",
+    "scene_structure": [
+      "Vast landscape with invitation",
+      "Close nature detail",
+      "Movement through the landscape",
+      "Peak view on the chorus",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Landscapes and natural textures"
+    ],
+    "editing_style": "Slow drone-like pans, long holds, soft crossfades.",
+    "audience_traits": [
+      "travel",
+      "aesthetic",
+      "chill"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title}, outside",
+      "Into the wild with {title}"
+    ],
+    "hooks": [
+      "Breathe. Then press play on {title}",
+      "Where {title} belongs",
+      "Somewhere far from {theme}"
+    ],
+    "captions": [
+      "Take this song outside. {title} - {artist}",
+      "Nature + {title} by {artist}."
+    ],
+    "scene_prompts": [
+      "misty forest at dawn with light rays, wide shot",
+      "macro of dew drops on a leaf",
+      "drone-like pan over a river valley, {palette_word} tones",
+      "mountain summit view above the clouds",
+      "credit frame over ocean waves"
+    ],
+    "scene_texts": [
+      null,
+      "Slow down for a second",
+      "Keep going",
+      "Worth the climb",
+      "Take this with you: {title} - {artist}"
+    ],
+    "motions": [
+      "zoom_out",
+      "zoom_in",
+      "pan_right",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "nature",
+      "escape",
+      "peaceful"
+    ],
+    "visual_direction": "Open, natural {mood} palette with soft atmospheric haze.",
+    "asset_requirements": [
+      "Landscape footage or stills (procedural gradients work)"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "INTRO",
+      "OUTRO"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Evadare în natură",
+    "description": "Imagini largi din natură (pădure, ocean, munți) care îi lasă piesei loc să respire.",
+    "hook_structure": "Peisaj vast, cu o invitație de un rând („respiră”).",
+    "scene_structure": [
+      "Peisaj vast, cu invitația",
+      "Detaliu din natură, de aproape",
+      "Mișcare prin peisaj",
+      "Priveliștea de sus pe refren",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Peisaje și texturi naturale"
+    ],
+    "editing_style": "Panoramări lente, ca de dronă; cadre lungi; estompări fine.",
+    "titles": [
+      "{title}, afară",
+      "În sălbăticie cu {title}"
+    ],
+    "hooks": [
+      "Respiră. Apoi dă play la {title}",
+      "Aici își are locul {title}",
+      "Undeva departe de {theme}"
+    ],
+    "captions": [
+      "Scoate piesa asta afară. {title} - {artist}",
+      "Natură + {title} de {artist}."
+    ],
+    "scene_texts": [
+      null,
+      "Încetinește o secundă",
+      "Mergi mai departe",
+      "A meritat urcușul",
+      "Ia-o cu tine: {title} - {artist}"
+    ],
+    "hashtags": [
+      "natura",
+      "evadare",
+      "liniste"
+    ],
+    "visual_direction": "Paletă naturală și deschisă, cu atmosferă de {mood} și o ceață fină.",
+    "asset_requirements": [
+      "Imagini sau poze cu peisaje (merg și degradeurile procedurale)"
+    ]
+  }
+}

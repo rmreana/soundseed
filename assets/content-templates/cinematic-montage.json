@@ -1,0 +1,154 @@
+{
+  "format": {
+    "id": "cinematic-montage",
+    "name": "Cinematic montage",
+    "description": "Widescreen-feel montage of striking images cut to the song's phrasing, like a mini film trailer.",
+    "compatible_moods": [
+      "epic",
+      "dark",
+      "intense",
+      "dreamy",
+      "mysterious",
+      "uplifting",
+      "confident"
+    ],
+    "suggested_duration_s": [
+      10,
+      25
+    ],
+    "hook_structure": "Open on the most striking image with a single bold title word.",
+    "scene_structure": [
+      "Striking opener with title word",
+      "Wide establishing shot",
+      "Movement shot on the build",
+      "Rapid cuts across the drop",
+      "Hero shot",
+      "Title card"
+    ],
+    "visual_requirements": [
+      "Letterboxed or high-contrast imagery",
+      "Strong single subjects"
+    ],
+    "editing_style": "Cut on the downbeat, speed up toward the drop, hold the final hero frame.",
+    "audience_traits": [
+      "cinematic",
+      "visual",
+      "music-fans"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title}: the trailer",
+      "A film called {title}"
+    ],
+    "hooks": [
+      "If {title} were a movie",
+      "{artist} made a soundtrack for a film that doesn't exist yet",
+      "Close your eyes. This is {theme}"
+    ],
+    "captions": [
+      "Main character soundtrack: {title} by {artist}.",
+      "Turn the volume up for this one. {title} - {artist}"
+    ],
+    "scene_prompts": [
+      "silhouette on a cliff edge against a dramatic sky, cinematic wide shot",
+      "neon-lit city street at night with rain reflections, anamorphic look",
+      "slow-motion figure running through tall grass, backlit",
+      "fast cuts of light flares and crowd hands, {palette_word} colour",
+      "hero close-up of a face lit by a single hard light",
+      "black title card with grain texture"
+    ],
+    "scene_texts": [
+      null,
+      "This is {theme}",
+      "Wait for it",
+      "Here it comes",
+      [
+        "{phrase}",
+        "Every frame is {theme}"
+      ],
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "pan_left",
+      "pan_right",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "cinematic",
+      "edit",
+      "newmusic"
+    ],
+    "visual_direction": "Letterboxed, high-contrast {mood} grade, film grain, strong single subjects.",
+    "asset_requirements": [
+      "Five to six high-impact images or clips",
+      "One hero portrait or landscape"
+    ],
+    "preferred_segments": [
+      "DROP",
+      "BUILD_UP",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Montaj cinematic",
+    "description": "Montaj cu aer de ecran lat, din imagini puternice tăiate pe frazarea piesei, ca un mini trailer de film.",
+    "hook_structure": "Deschidere pe cea mai puternică imagine, cu un singur cuvânt îndrăzneț din titlu.",
+    "scene_structure": [
+      "Deschidere puternică, cu un cuvânt din titlu",
+      "Cadru larg de ansamblu",
+      "Cadru în mișcare pe crescendo",
+      "Tăieturi rapide pe drop",
+      "Cadrul principal",
+      "Cartonaș cu titlul"
+    ],
+    "visual_requirements": [
+      "Imagini cu benzi negre (letterbox) sau contrast puternic",
+      "Subiecte unice și puternice"
+    ],
+    "editing_style": "Tăieturi pe timpul tare, ritm tot mai rapid spre drop, cadrul principal ținut la final.",
+    "titles": [
+      "{title}: trailerul",
+      "Un film numit {title}"
+    ],
+    "hooks": [
+      "Dacă {title} ar fi un film",
+      "{artist} a scris coloana sonoră a unui film care nu există încă",
+      "Închide ochii. Asta e {theme}"
+    ],
+    "captions": [
+      "Coloană sonoră de personaj principal: {title} de {artist}.",
+      "Dă volumul mai tare pentru asta. {title} - {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Asta e {theme}",
+      "Stai puțin",
+      "Acum vine",
+      [
+        "{phrase}",
+        "Fiecare cadru vorbește despre {theme}"
+      ],
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "cinematic",
+      "edit",
+      "muzicanoua"
+    ],
+    "visual_direction": "Format letterbox, contrast puternic, atmosferă de {mood}, granulație de film, subiecte unice și puternice.",
+    "asset_requirements": [
+      "Cinci-șase imagini sau clipuri cu impact",
+      "Un portret sau un peisaj principal"
+    ]
+  }
+}

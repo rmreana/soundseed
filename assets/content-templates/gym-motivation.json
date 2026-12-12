@@ -1,0 +1,141 @@
+{
+  "format": {
+    "id": "gym-motivation",
+    "name": "Gym motivation",
+    "description": "Training montage where reps, sprints and lifts hit on the beat and the drop marks the personal record.",
+    "compatible_moods": [
+      "energetic",
+      "intense",
+      "aggressive",
+      "confident",
+      "empowering",
+      "epic"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "Bold challenge text over the first rep ('nobody is coming to save you').",
+    "scene_structure": [
+      "Challenge text over warm-up",
+      "Build: grind reps on beat",
+      "Drop: the big lift or sprint",
+      "Close-up of effort",
+      "Victory beat with song credit"
+    ],
+    "visual_requirements": [
+      "Training footage with motion",
+      "Hard contrast lighting"
+    ],
+    "editing_style": "Cuts locked to kicks and snares, speed ramps into the drop.",
+    "audience_traits": [
+      "motivation",
+      "high-energy",
+      "transformation"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "PR day with {title}",
+      "{title} gym edit"
+    ],
+    "hooks": [
+      "When {title} comes on mid-set",
+      "Nobody is coming to save you. Lift.",
+      "Add {title} to your training playlist"
+    ],
+    "captions": [
+      "Training playlist essential: {title} by {artist}.",
+      "Last set hits different with {title}."
+    ],
+    "scene_prompts": [
+      "dim gym with a single overhead light, chalk dust in the air",
+      "close-up of hands gripping a barbell, high contrast",
+      "sprinter exploding off the line in slow motion, {palette_word} grade",
+      "sweat on a determined face, hard side light",
+      "athlete standing tall after a lift, backlit"
+    ],
+    "scene_texts": [
+      null,
+      "One more rep",
+      "Now push",
+      "This is {theme}",
+      "Gym playlist: {title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "zoom_in",
+      "pan_right",
+      "zoom_in",
+      "zoom_out"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "gymmotivation",
+      "workout",
+      "training"
+    ],
+    "visual_direction": "Gritty, high-contrast {mood} grade with crushed blacks and sharp highlights.",
+    "asset_requirements": [
+      "Training or sports footage",
+      "One hero shot of effort"
+    ],
+    "preferred_segments": [
+      "DROP",
+      "BUILD_UP",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "high",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Motivație la sală",
+    "description": "Montaj de antrenament în care repetările, sprinturile și ridicările cad pe ritm, iar drop-ul marchează recordul personal.",
+    "hook_structure": "Text-provocare îndrăzneț peste prima repetare („nu vine nimeni să te salveze”).",
+    "scene_structure": [
+      "Text-provocare peste încălzire",
+      "Build: repetări grele pe ritm",
+      "Drop: ridicarea sau sprintul mare",
+      "Prim-plan cu efortul",
+      "Momentul victoriei, cu creditul piesei"
+    ],
+    "visual_requirements": [
+      "Imagini de antrenament cu mișcare",
+      "Lumină cu contrast puternic"
+    ],
+    "editing_style": "Tăieturi fixate pe tobe, accelerări și încetiniri spre drop.",
+    "titles": [
+      "Zi de record cu {title}",
+      "Edit de sală pe {title}"
+    ],
+    "hooks": [
+      "Când îți intră {title} în mijlocul setului",
+      "Nu vine nimeni să te salveze. Ridică.",
+      "Pune {title} în playlistul de antrenament"
+    ],
+    "captions": [
+      "Obligatorie în playlistul de antrenament: {title} de {artist}.",
+      "Ultimul set se simte altfel cu {title}."
+    ],
+    "scene_texts": [
+      null,
+      "Încă o repetare",
+      "Acum împinge",
+      "Asta înseamnă {theme}",
+      "Playlist de sală: {title} - {artist}"
+    ],
+    "hashtags": [
+      "motivatie",
+      "sala",
+      "antrenament"
+    ],
+    "visual_direction": "Look dur, cu contrast mare și atmosferă de {mood}, negru apăsat și lumini tăioase.",
+    "asset_requirements": [
+      "Imagini de antrenament sau sport",
+      "Un cadru principal cu efortul"
+    ]
+  }
+}

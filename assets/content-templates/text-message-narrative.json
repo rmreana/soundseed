@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "text-message-narrative",
+    "name": "Text-message narrative",
+    "description": "A story told through a sequence of chat bubbles, with the song's lyric as the emotional punchline.",
+    "compatible_moods": [
+      "melancholic",
+      "sad",
+      "romantic",
+      "emotional",
+      "playful",
+      "nostalgic"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "First message bubble that creates an open loop ('we need to talk').",
+    "scene_structure": [
+      "Opening message bubble",
+      "Reply that raises tension",
+      "Pause / typing indicator",
+      "Punchline message timed to the lyric",
+      "Song credit"
+    ],
+    "visual_requirements": [
+      "Clean chat-style text cards",
+      "Dark or blurred background"
+    ],
+    "editing_style": "Each bubble pops in on a beat; hold the punchline twice as long as the setup.",
+    "audience_traits": [
+      "relatable",
+      "relationship",
+      "storytelling"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "The texts behind {title}",
+      "{title}, told in texts"
+    ],
+    "hooks": [
+      "\"are you awake?\"",
+      "\"we need to talk about {theme}\"",
+      "\"did you hear the new {artist} song?\""
+    ],
+    "captions": [
+      "Some conversations end with a song. {title} - {artist}",
+      "Read the last text again. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "dark phone screen with a single chat bubble, blurred bedroom background",
+      "chat bubble reply over a soft out-of-focus city night",
+      "typing indicator bubble pulsing, {palette_word} glow",
+      "final message bubble, high contrast, centered",
+      "black screen with small song credit"
+    ],
+    "scene_texts": [
+      null,
+      "\"it's been a while\"",
+      "typing...",
+      [
+        "{phrase}",
+        "\"i still think about {theme}\""
+      ],
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "static",
+      "zoom_in",
+      "zoom_in",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "texts",
+      "storytime",
+      "relatable"
+    ],
+    "visual_direction": "Minimal dark UI-inspired frames with one {mood} accent colour for bubbles.",
+    "asset_requirements": [
+      "None required: chat cards can be rendered procedurally"
+    ],
+    "preferred_segments": [
+      "VERSE",
+      "CHORUS",
+      "HOOK"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Poveste în mesaje",
+    "description": "O poveste spusă printr-un șir de bule de chat, cu versul piesei pe post de poantă emoțională.",
+    "hook_structure": "Primul mesaj lasă o întrebare în aer („trebuie să vorbim”).",
+    "scene_structure": [
+      "Primul mesaj",
+      "Răspuns care crește tensiunea",
+      "Pauză / indicator „scrie...”",
+      "Mesajul-poantă sincronizat cu versul",
+      "Numele piesei"
+    ],
+    "visual_requirements": [
+      "Cartonașe curate, în stil de chat",
+      "Fundal întunecat sau blurat"
+    ],
+    "editing_style": "Fiecare bulă apare pe un beat; poanta stă pe ecran de două ori mai mult decât setup-ul.",
+    "titles": [
+      "Mesajele din spatele piesei {title}",
+      "{title}, povestită în mesaje"
+    ],
+    "hooks": [
+      "„ești treaz/ă?”",
+      "„trebuie să vorbim despre {theme}”",
+      "„ai auzit piesa nouă de la {artist}?”"
+    ],
+    "captions": [
+      "Unele conversații se termină cu o piesă. {title} - {artist}",
+      "Mai citește o dată ultimul mesaj. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "„a trecut ceva timp”",
+      "scrie...",
+      [
+        "{phrase}",
+        "„încă mă gândesc la {theme}”"
+      ],
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "mesaje",
+      "storytime",
+      "ma_regasesc"
+    ],
+    "visual_direction": "Cadre minimaliste, întunecate, inspirate de interfața de chat, cu bule într-o singură culoare de accent, în atmosferă de {mood}.",
+    "asset_requirements": [
+      "Nimic obligatoriu: cartonașele de chat pot fi generate procedural"
+    ]
+  }
+}

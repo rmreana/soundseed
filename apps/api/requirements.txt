@@ -1,0 +1,16 @@
+# Manager-owned. Direct dependencies; exact versions are pinned in requirements.lock.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30
+pydantic>=2.9,<3
+pydantic-settings>=2.5
+sqlalchemy>=2.0.36,<3
+python-multipart
+librosa>=0.11
+numpy
+scipy
+soundfile
+httpx
+pillow
+# imported directly by app/providers/net (F-035)
+certifi
+httpcore

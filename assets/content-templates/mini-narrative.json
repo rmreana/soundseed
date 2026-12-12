@@ -1,0 +1,146 @@
+{
+  "format": {
+    "id": "mini-narrative",
+    "name": "Mini narrative",
+    "description": "A tiny scripted scene (setup, conflict, twist) where the song acts as the score of a short film.",
+    "compatible_moods": [
+      "emotional",
+      "romantic",
+      "mysterious",
+      "playful",
+      "melancholic",
+      "uplifting"
+    ],
+    "suggested_duration_s": [
+      12,
+      25
+    ],
+    "hook_structure": "In-scene line of dialogue or action that raises a question in the first second.",
+    "scene_structure": [
+      "Setup: character and place",
+      "Inciting moment",
+      "Conflict beat",
+      "Twist on the chorus",
+      "Resolution",
+      "Credit card"
+    ],
+    "visual_requirements": [
+      "Consistent character and location",
+      "Story-driven shots"
+    ],
+    "editing_style": "Classic continuity editing; music swells at the twist.",
+    "audience_traits": [
+      "storytelling",
+      "cinematic",
+      "relatable"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title}: a short film",
+      "A 20-second film about {theme}"
+    ],
+    "hooks": [
+      "A short film about {theme}, scored by {title}",
+      "She almost didn't answer the call",
+      "Every story needs a soundtrack. This one is {title}"
+    ],
+    "captions": [
+      "What happens next? {title} - {artist}",
+      "Tiny film, big song. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "character sitting at a cafe window, rainy afternoon",
+      "phone lighting up on the table with an unknown number",
+      "character hesitating at a doorway, side light",
+      "twist moment: character running into the street, {palette_word} tones",
+      "two figures meeting under a streetlight",
+      "end card with grain"
+    ],
+    "scene_texts": [
+      null,
+      "Then one thing changed",
+      "It got complicated",
+      "Plot twist",
+      "And somehow, {theme}",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "zoom_in",
+      "pan_left",
+      "pan_right",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "shortfilm",
+      "storytelling",
+      "minimovie"
+    ],
+    "visual_direction": "Narrative film look with motivated lighting and a {mood} grade.",
+    "asset_requirements": [
+      "Five to six story shots with one recurring character or location"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "VERSE",
+      "BRIDGE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Mini-poveste",
+    "description": "O scenă mică, scrisă (început, conflict, întorsătură), în care piesa e coloana sonoră a unui scurtmetraj.",
+    "hook_structure": "O replică sau o acțiune din scenă care ridică o întrebare din prima secundă.",
+    "scene_structure": [
+      "Începutul: personajul și locul",
+      "Momentul declanșator",
+      "Conflictul",
+      "Întorsătura pe refren",
+      "Deznodământul",
+      "Cardul cu creditul"
+    ],
+    "visual_requirements": [
+      "Același personaj și aceeași locație",
+      "Cadre care spun povestea"
+    ],
+    "editing_style": "Montaj clasic, în continuitate; muzica crește la întorsătură.",
+    "titles": [
+      "{title}: un scurtmetraj",
+      "Un film de 20 de secunde despre {theme}"
+    ],
+    "hooks": [
+      "Un scurtmetraj despre {theme}, pe muzica din {title}",
+      "Aproape că n-a răspuns la telefon",
+      "Orice poveste are nevoie de o coloană sonoră. Asta e {title}"
+    ],
+    "captions": [
+      "Ce se întâmplă mai departe? {title} - {artist}",
+      "Film mic, piesă mare. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Apoi s-a schimbat ceva",
+      "S-a complicat",
+      "Plot twist",
+      "Și cumva, {theme}",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "scurtmetraj",
+      "poveste",
+      "minifilm"
+    ],
+    "visual_direction": "Look de film narativ, cu lumină motivată și atmosferă de {mood}.",
+    "asset_requirements": [
+      "Cinci-șase cadre de poveste, cu un personaj sau o locație care revine"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "behind-the-scenes",
+    "name": "Behind the scenes",
+    "description": "Raw studio or rehearsal moments that show the people behind the song, building closeness with fans.",
+    "compatible_moods": [
+      "chill",
+      "confident",
+      "emotional",
+      "playful",
+      "uplifting",
+      "dark"
+    ],
+    "suggested_duration_s": [
+      10,
+      25
+    ],
+    "hook_structure": "Candid line from the artist's point of view ('the night we wrote this').",
+    "scene_structure": [
+      "Candid studio opener with context line",
+      "Instrument / gear detail",
+      "Work-in-progress moment",
+      "Breakthrough moment on the chorus",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Studio, rehearsal or tour footage",
+      "Unpolished feel"
+    ],
+    "editing_style": "Documentary cuts, natural sound textures, chorus as the payoff.",
+    "audience_traits": [
+      "music-fans",
+      "storytelling"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Making {title}",
+      "Inside {title}"
+    ],
+    "hooks": [
+      "The night {artist} made {title}",
+      "Behind the scenes of {title}",
+      "You've heard it. Here's how it started."
+    ],
+    "captions": [
+      "From the studio to your feed. {title} - {artist}",
+      "How {title} came together."
+    ],
+    "scene_prompts": [
+      "dim recording studio with a glowing mixing desk",
+      "close-up of fingers on piano keys, warm lamp",
+      "microphone with pop filter in moody {palette_word} light",
+      "artist laughing on a studio sofa, candid",
+      "credit frame over studio texture"
+    ],
+    "scene_texts": [
+      null,
+      "Where {title} started",
+      "First rough take",
+      [
+        "{phrase}",
+        "Then the chorus clicked"
+      ],
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "pan_right",
+      "zoom_in",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "behindthescenes",
+      "studio",
+      "newmusic"
+    ],
+    "visual_direction": "Documentary handheld look with warm studio {mood} tones.",
+    "asset_requirements": [
+      "Studio or rehearsal footage from the artist (user uploads)"
+    ],
+    "preferred_segments": [
+      "VERSE",
+      "CHORUS",
+      "INTRO"
+    ],
+    "energy_levels": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "În culise",
+    "description": "Momente brute din studio sau de la repetiții, care arată oamenii din spatele piesei și îi aduc mai aproape de fani.",
+    "hook_structure": "Un rând spontan, din perspectiva artistului („noaptea în care am scris-o”).",
+    "scene_structure": [
+      "Început spontan în studio, cu un rând de context",
+      "Detaliu cu instrumente / echipament",
+      "Moment de lucru în desfășurare",
+      "Momentul în care totul se leagă, pe refren",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Imagini din studio, de la repetiții sau din turneu",
+      "Aspect brut, neșlefuit"
+    ],
+    "editing_style": "Tăieturi în stil documentar, texturi de sunet natural, refrenul ca moment de răsplată.",
+    "titles": [
+      "Cum s-a făcut {title}",
+      "În spatele piesei {title}"
+    ],
+    "hooks": [
+      "Noaptea în care {artist} a făcut {title}",
+      "Din culisele piesei {title}",
+      "Ai auzit-o deja. Uite cum a început."
+    ],
+    "captions": [
+      "Din studio direct în feedul tău. {title} - {artist}",
+      "Cum s-a născut {title}."
+    ],
+    "scene_texts": [
+      null,
+      "Aici a început {title}",
+      "Prima variantă, brută",
+      [
+        "{phrase}",
+        "Și apoi refrenul s-a legat"
+      ],
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "inculise",
+      "studio",
+      "muzicanoua"
+    ],
+    "visual_direction": "Aspect documentar, filmat din mână, cu tonuri calde de studio și atmosferă de {mood}.",
+    "asset_requirements": [
+      "Imagini din studio sau de la repetiții, de la artist (încărcate de utilizator)"
+    ]
+  }
+}

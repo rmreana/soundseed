@@ -1,0 +1,138 @@
+{
+  "format": {
+    "id": "outfit-transitions",
+    "name": "Outfit transitions",
+    "description": "Fit-check where each outfit snaps in on a beat, letting the song set the attitude.",
+    "compatible_moods": [
+      "confident",
+      "energetic",
+      "playful",
+      "empowering",
+      "dark"
+    ],
+    "suggested_duration_s": [
+      6,
+      15
+    ],
+    "hook_structure": "Mirror shot with 'fit check' text and the song title.",
+    "scene_structure": [
+      "Mirror fit-check opener",
+      "Outfit change on beat",
+      "Outfit change on beat",
+      "Outfit change on beat",
+      "Final pose"
+    ],
+    "visual_requirements": [
+      "Consistent framing (mirror or tripod)",
+      "Distinct outfits"
+    ],
+    "editing_style": "Jump cuts locked to the beat; identical framing so only the outfit changes.",
+    "audience_traits": [
+      "lifestyle",
+      "beat-synced",
+      "transformation"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Fit check: {title}",
+      "{title} fits"
+    ],
+    "hooks": [
+      "Fit check, but {title} picks the vibe",
+      "One song, five fits: {title}",
+      "Dressing like {title} sounds"
+    ],
+    "captions": [
+      "Which fit? {title} - {artist}",
+      "Fit check to {title} by {artist}."
+    ],
+    "scene_prompts": [
+      "full-length mirror selfie in a bright bedroom, casual outfit",
+      "same framing, streetwear outfit, {palette_word} accent light",
+      "same framing, evening outfit, moody light",
+      "same framing, bold statement outfit, flash photo look",
+      "confident final pose walking toward camera"
+    ],
+    "scene_texts": [
+      null,
+      "Fit two",
+      "Fit three",
+      "Which one?",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "static",
+      "static",
+      "static",
+      "zoom_in"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "fitcheck",
+      "ootd",
+      "outfitinspo"
+    ],
+    "visual_direction": "Clean mirror framing, {mood} accent lighting that shifts per outfit.",
+    "asset_requirements": [
+      "Four or more outfit shots with identical framing (user uploads)"
+    ],
+    "preferred_segments": [
+      "HOOK",
+      "DROP",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Tranziții de ținute",
+    "description": "Fit check în care fiecare ținută apare pe un beat, iar piesa dă atitudinea.",
+    "hook_structure": "Cadru în oglindă cu textul „fit check” și titlul piesei.",
+    "scene_structure": [
+      "Deschidere cu fit check în oglindă",
+      "Schimbare de ținută pe beat",
+      "Schimbare de ținută pe beat",
+      "Schimbare de ținută pe beat",
+      "Poza finală"
+    ],
+    "visual_requirements": [
+      "Încadrament constant (oglindă sau trepied)",
+      "Ținute clar diferite"
+    ],
+    "editing_style": "Jump cut-uri fixate pe beat; același încadrament, ca doar ținuta să se schimbe.",
+    "titles": [
+      "Fit check: {title}",
+      "Ținute pe {title}"
+    ],
+    "hooks": [
+      "Fit check, dar vibe-ul îl alege {title}",
+      "O piesă, cinci ținute: {title}",
+      "Mă îmbrac cum sună {title}"
+    ],
+    "captions": [
+      "Care ținută? {title} - {artist}",
+      "Fit check pe {title} de {artist}."
+    ],
+    "scene_texts": [
+      null,
+      "Ținuta doi",
+      "Ținuta trei",
+      "Care dintre ele?",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "fitcheck",
+      "tinutadeazi",
+      "inspiratiestil"
+    ],
+    "visual_direction": "Încadrare curată în oglindă, cu lumini de accent și atmosferă de {mood} care se schimbă la fiecare ținută.",
+    "asset_requirements": [
+      "Patru sau mai multe cadre cu ținute, cu același încadrament (încărcate de utilizator)"
+    ]
+  }
+}

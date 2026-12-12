@@ -1,0 +1,152 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Soundseed design tokens — dark-first.
+   Layers: ink-0 (page) → ink-1 (surface) → ink-2 (raised) → ink-3 (control).
+   Accent: acid lime (primary actions, live signal). Secondary: ultraviolet.
+--------------------------------------------------------------------------- */
+@theme inline {
+  --color-ink-0: #09090b;
+  --color-ink-1: #111114;
+  --color-ink-2: #18181d;
+  --color-ink-3: #222229;
+  --color-ink-4: #2e2e37;
+  --color-line: #2a2a33;
+  --color-line-strong: #3a3a46;
+
+  --color-fg: #f4f3ef;
+  --color-fg-muted: #b0afb8;
+  --color-fg-subtle: #8a8995;
+
+  --color-accent: #d4ff3a;
+  --color-accent-strong: #e4ff7a;
+  --color-accent-ink: #0b0f00;
+  --color-accent-soft: rgb(212 255 58 / 0.12);
+
+  --color-violet: #9d8cff;
+  --color-violet-soft: rgb(157 140 255 / 0.14);
+
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #ff6b6b;
+  --color-danger-soft: rgb(255 107 107 / 0.12);
+
+  --font-display: var(--font-bricolage-ext), var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: var(--font-inter-ext), var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  --radius-card: 1.25rem;
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-soft: pulse-soft 1.8s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.6s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink-0);
+    color: var(--color-fg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    font-family: var(--font-sans);
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.7);
+    backdrop-filter: blur(6px);
+  }
+}
+
+@layer components {
+  .grain {
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(157 140 255 / 0.14), transparent 60%),
+      radial-gradient(40rem 24rem at 0% 0%, rgb(212 255 58 / 0.08), transparent 60%);
+  }
+  .skeleton {
+    background: linear-gradient(90deg, var(--color-ink-2) 0%, var(--color-ink-3) 50%, var(--color-ink-2) 100%);
+    background-size: 200% 100%;
+    animation: var(--animate-shimmer);
+  }
+  .field {
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-ink-1);
+    padding: 0.625rem 0.875rem;
+    color: var(--color-fg);
+    font-size: 0.9375rem;
+    transition: border-color 0.15s;
+  }
+  .field::placeholder {
+    color: var(--color-fg-subtle);
+  }
+  .field:hover {
+    border-color: var(--color-line-strong);
+  }
+  .field:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 0;
+    border-color: transparent;
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--color-danger);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "format": {
+    "id": "situational-comedy",
+    "name": "Situational comedy",
+    "description": "A skit where an everyday awkward situation escalates and the song drops in as the comic punchline.",
+    "compatible_moods": [
+      "playful",
+      "happy",
+      "energetic",
+      "confident"
+    ],
+    "suggested_duration_s": [
+      6,
+      15
+    ],
+    "hook_structure": "Caption setting up the awkward situation ('when the teacher says pick partners').",
+    "scene_structure": [
+      "Setup caption over neutral shot",
+      "Escalation beat",
+      "Song drops in as punchline",
+      "Over-the-top reaction",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Expressive reactions",
+      "Everyday locations"
+    ],
+    "editing_style": "Comic timing: hold the setup, smash-cut to the song moment.",
+    "audience_traits": [
+      "humor",
+      "relatable"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "When {title} drops",
+      "Me vs. {title}"
+    ],
+    "hooks": [
+      "When the aux finally gets passed to you and you play {title}",
+      "Me pretending I'm fine until {title} comes on",
+      "Group project energy, but {title} is playing"
+    ],
+    "captions": [
+      "Be honest, this is you. {title} - {artist}",
+      "The aux was passed. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "person at an office desk looking bored, flat fluorescent light",
+      "close-up of a hand reaching for a car aux cable",
+      "smash cut to the same person dancing dramatically, {palette_word} light",
+      "friends' shocked reaction faces",
+      "freeze frame with credit"
+    ],
+    "scene_texts": [
+      null,
+      "It gets worse",
+      "Cue the music",
+      "Me, every time",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "zoom_in",
+      "zoom_out",
+      "zoom_in",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "comedy",
+      "skit",
+      "relatable"
+    ],
+    "visual_direction": "Bright, sitcom-style flat lighting that switches to a bold {mood} palette at the punchline.",
+    "asset_requirements": [
+      "Two to three reaction shots (user-shot skits work best)"
+    ],
+    "preferred_segments": [
+      "HOOK",
+      "DROP",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Comedie de situație",
+    "description": "Un skit în care o situație jenantă de zi cu zi escaladează, iar piesa intră ca poantă.",
+    "hook_structure": "Un text care pregătește situația jenantă („când profa zice să vă alegeți perechile”).",
+    "scene_structure": [
+      "Text de setup peste un cadru neutru",
+      "Momentul în care se complică",
+      "Piesa intră ca poantă",
+      "Reacție exagerată",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Reacții expresive",
+      "Locuri de zi cu zi"
+    ],
+    "editing_style": "Timing de comedie: ții setup-ul, apoi tai brusc pe momentul piesei.",
+    "titles": [
+      "Când intră {title}",
+      "Eu vs. {title}"
+    ],
+    "hooks": [
+      "Când în sfârșit ajunge aux-ul la tine și pui {title}",
+      "Eu, prefăcându-mă că sunt bine până pornește {title}",
+      "Vibe de proiect de grup, dar pe fundal e {title}"
+    ],
+    "captions": [
+      "Fii sincer, ăsta ești tu. {title} - {artist}",
+      "Aux-ul a ajuns la mine. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Și se face mai rău",
+      "Muzica!",
+      "Eu, de fiecare dată",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "comedie",
+      "skit",
+      "umor"
+    ],
+    "visual_direction": "Lumină plată și luminoasă, ca de sitcom, care trece la o paletă îndrăzneață, plină de {mood}, la poantă.",
+    "asset_requirements": [
+      "Două-trei cadre cu reacții (merg cel mai bine skiturile filmate de tine)"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "beat-synced-transitions",
+    "name": "Beat-synced transitions",
+    "description": "Every cut, flash and zoom hits a beat, turning visual variety into rhythm the viewer can feel.",
+    "compatible_moods": [
+      "energetic",
+      "euphoric",
+      "confident",
+      "playful",
+      "intense",
+      "happy"
+    ],
+    "suggested_duration_s": [
+      6,
+      15
+    ],
+    "hook_structure": "Immediate visual hit on the first downbeat with the song title flashed.",
+    "scene_structure": [
+      "Title flash on first downbeat",
+      "Transition on beat",
+      "Transition on beat",
+      "Transition on beat",
+      "Transition on beat",
+      "Final freeze frame"
+    ],
+    "visual_requirements": [
+      "Many short, visually distinct clips",
+      "Strong colour variety"
+    ],
+    "editing_style": "One change per beat, zoom punches on snares, no cut off the grid.",
+    "audience_traits": [
+      "beat-synced",
+      "high-energy",
+      "visual"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title}, every beat",
+      "On beat: {title}"
+    ],
+    "hooks": [
+      "Wait for the beat in {title}",
+      "Every cut is on the beat. Watch.",
+      "{title} but every beat is a new frame"
+    ],
+    "captions": [
+      "Turn the sound on. {title} - {artist}",
+      "Synced to every beat of {title}."
+    ],
+    "scene_prompts": [
+      "bold colour-blocked wall with a figure stepping into frame, punchy light",
+      "spinning vinyl record macro shot, {palette_word} light",
+      "neon sign flicker at night",
+      "sneakers stepping on a wet street in slow motion",
+      "close-up of a speaker cone vibrating",
+      "freeze frame with a colour flash"
+    ],
+    "scene_texts": [
+      null,
+      "On the beat",
+      "{title}",
+      "Again",
+      "Now the {mood} part",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "zoom_out",
+      "zoom_in",
+      "pan_left",
+      "zoom_in",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "transition",
+      "beatsync",
+      "edit"
+    ],
+    "visual_direction": "Punchy, saturated {mood} palette that changes on every beat.",
+    "asset_requirements": [
+      "Six or more short, visually distinct clips or images"
+    ],
+    "preferred_segments": [
+      "DROP",
+      "HOOK",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "high",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Tranziții pe beat",
+    "description": "Fiecare tăietură, flash și zoom cade pe beat, iar varietatea vizuală devine un ritm pe care îl simți.",
+    "hook_structure": "Impact vizual imediat pe primul timp tare, cu titlul piesei afișat scurt.",
+    "scene_structure": [
+      "Titlul afișat pe primul timp tare",
+      "Tranziție pe beat",
+      "Tranziție pe beat",
+      "Tranziție pe beat",
+      "Tranziție pe beat",
+      "Cadru final înghețat"
+    ],
+    "visual_requirements": [
+      "Multe clipuri scurte, diferite vizual",
+      "Varietate mare de culori"
+    ],
+    "editing_style": "O schimbare pe fiecare beat, zoom-uri bruște pe snare, nicio tăietură în afara ritmului.",
+    "titles": [
+      "{title}, pe fiecare beat",
+      "Pe beat: {title}"
+    ],
+    "hooks": [
+      "Așteaptă beatul din {title}",
+      "Fiecare tăietură e pe beat. Uită-te.",
+      "{title}, dar fiecare beat e un cadru nou"
+    ],
+    "captions": [
+      "Pornește sonorul. {title} - {artist}",
+      "Sincronizat pe fiecare beat din {title}."
+    ],
+    "scene_texts": [
+      null,
+      "Pe beat",
+      "{title}",
+      "Încă o dată",
+      "Acum vine partea plină de {mood}",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "tranzitii",
+      "beatsync",
+      "edit"
+    ],
+    "visual_direction": "Paletă saturată și puternică, plină de {mood}, care se schimbă pe fiecare beat.",
+    "asset_requirements": [
+      "Șase sau mai multe clipuri ori imagini scurte, diferite vizual"
+    ]
+  }
+}

@@ -1,0 +1,135 @@
+{
+  "format": {
+    "id": "expectation-vs-reality",
+    "name": "Expectation vs. reality",
+    "description": "Split comparison of the idealised version vs. the honest version, with the song's twist as the punchline.",
+    "compatible_moods": [
+      "playful",
+      "happy",
+      "energetic",
+      "melancholic"
+    ],
+    "suggested_duration_s": [
+      6,
+      15
+    ],
+    "hook_structure": "'Expectation:' label over a polished shot.",
+    "scene_structure": [
+      "'Expectation' polished shot",
+      "Second expectation beat",
+      "Hard cut to 'Reality'",
+      "Reality escalates",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Contrasting polished vs. messy shots"
+    ],
+    "editing_style": "Polished slow motion for expectation, handheld chaos for reality, cut on the beat.",
+    "audience_traits": [
+      "humor",
+      "relatable",
+      "lifestyle"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Expectation vs. reality: {title}",
+      "{title}: expectation / reality"
+    ],
+    "hooks": [
+      "Expectation: {theme}. Reality:",
+      "How I thought it would go vs. how it went",
+      "Me expecting a calm night. {title}:"
+    ],
+    "captions": [
+      "Too real? {title} - {artist}",
+      "Reality wins again. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "polished slow-motion shot of a perfect brunch table, bright light",
+      "model-like walk on a clean street",
+      "hard cut to a messy kitchen with handheld camera, {palette_word} tint",
+      "spilled coffee and chaotic laughter",
+      "credit frame"
+    ],
+    "scene_texts": [
+      null,
+      "Expectation:",
+      "Reality:",
+      "Reality, part two",
+      "Soundtrack: {title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "pan_right",
+      "static",
+      "zoom_in",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "expectationvsreality",
+      "relatable",
+      "comedy"
+    ],
+    "visual_direction": "Glossy 'expectation' vs. raw 'reality', unified by a {mood} accent colour.",
+    "asset_requirements": [
+      "Two polished and two messy shots"
+    ],
+    "preferred_segments": [
+      "HOOK",
+      "DROP",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Așteptări vs. realitate",
+    "description": "Comparație între varianta idealizată și cea sinceră, cu întorsătura piesei pe post de poantă.",
+    "hook_structure": "Eticheta „Așteptări:” peste un cadru șlefuit.",
+    "scene_structure": [
+      "Cadru șlefuit cu „Așteptări”",
+      "Al doilea moment de așteptări",
+      "Tăietură bruscă la „Realitate”",
+      "Realitatea escaladează",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Cadre șlefuite în contrast cu cadre haotice"
+    ],
+    "editing_style": "Slow motion elegant pentru așteptări, haos filmat din mână pentru realitate, tăieturi pe beat.",
+    "titles": [
+      "Așteptări vs. realitate: {title}",
+      "{title}: așteptări / realitate"
+    ],
+    "hooks": [
+      "Așteptări: {theme}. Realitate:",
+      "Cum credeam că o să fie vs. cum a fost",
+      "Eu, așteptând o seară liniștită. {title}:"
+    ],
+    "captions": [
+      "Prea real? {title} - {artist}",
+      "Realitatea câștigă din nou. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Așteptări:",
+      "Realitate:",
+      "Realitate, partea a doua",
+      "Coloana sonoră: {title} - {artist}"
+    ],
+    "hashtags": [
+      "asteptarivsrealitate",
+      "relatable",
+      "amuzant"
+    ],
+    "visual_direction": "„Așteptări” lucioase vs. „realitate” brută, unite de o culoare de accent și o atmosferă de {mood}.",
+    "asset_requirements": [
+      "Două cadre șlefuite și două haotice"
+    ]
+  }
+}

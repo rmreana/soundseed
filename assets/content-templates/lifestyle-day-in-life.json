@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "lifestyle-day-in-life",
+    "name": "Day in the life",
+    "description": "Quick-cut 'day in my life' vlog where the song scores ordinary moments into something aspirational.",
+    "compatible_moods": [
+      "chill",
+      "happy",
+      "uplifting",
+      "dreamy",
+      "calm",
+      "confident"
+    ],
+    "suggested_duration_s": [
+      10,
+      25
+    ],
+    "hook_structure": "Morning shot with a time stamp and a hint of what makes this day different.",
+    "scene_structure": [
+      "Morning routine opener with time stamp",
+      "Coffee / getting ready",
+      "Out in the world",
+      "Small win of the day",
+      "Evening wind-down",
+      "Song credit"
+    ],
+    "visual_requirements": [
+      "Everyday lifestyle footage",
+      "Natural light"
+    ],
+    "editing_style": "Snappy cuts on beats, a couple of slow holds on the prettiest moments.",
+    "audience_traits": [
+      "lifestyle",
+      "aesthetic",
+      "chill"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "A day scored by {title}",
+      "Day in my life ft. {title}"
+    ],
+    "hooks": [
+      "7am. {title} on. Let's go.",
+      "A slow day that feels like {title}",
+      "Romanticising my life to {title}"
+    ],
+    "captions": [
+      "Main-character Monday, soundtrack by {artist}. {title}",
+      "Little moments, good song. {title} - {artist}"
+    ],
+    "scene_prompts": [
+      "sunlight through linen curtains onto an unmade bed, morning",
+      "pour-over coffee on a kitchen counter, steam, close-up",
+      "walking a tree-lined city street, gimbal shot, {palette_word} tones",
+      "notebook with a checked-off to-do list, desk with plants",
+      "evening balcony with fairy lights and a city view",
+      "phone showing the song playing, soft focus"
+    ],
+    "scene_texts": [
+      null,
+      "Coffee first",
+      "Out the door",
+      "Small win of the day",
+      "Winding down",
+      "Today's soundtrack: {title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "zoom_in",
+      "pan_right",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "dayinmylife",
+      "romanticizeyourlife",
+      "vlog"
+    ],
+    "visual_direction": "Airy, sun-washed lifestyle look with a gentle {mood} grade.",
+    "asset_requirements": [
+      "Five to six everyday lifestyle clips or photos"
+    ],
+    "preferred_segments": [
+      "VERSE",
+      "CHORUS",
+      "INTRO"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "O zi din viața mea",
+    "description": "Vlog „o zi din viața mea” cu tăieturi rapide, în care piesa transformă momentele obișnuite în ceva de invidiat.",
+    "hook_structure": "Cadru de dimineață cu ora afișată și un indiciu despre ce face ziua asta diferită.",
+    "scene_structure": [
+      "Deschidere cu rutina de dimineață și ora afișată",
+      "Cafeaua / pregătirea",
+      "Afară, prin oraș",
+      "Mica victorie a zilei",
+      "Relaxarea de seară",
+      "Creditul piesei"
+    ],
+    "visual_requirements": [
+      "Imagini din viața de zi cu zi",
+      "Lumină naturală"
+    ],
+    "editing_style": "Tăieturi alerte pe ritm, cu câteva cadre lente pe cele mai frumoase momente.",
+    "titles": [
+      "O zi pe coloana sonoră {title}",
+      "O zi din viața mea ft. {title}"
+    ],
+    "hooks": [
+      "7 dimineața. {title} pornit. Hai.",
+      "O zi lentă care se simte ca {title}",
+      "Îmi romantizez viața pe {title}"
+    ],
+    "captions": [
+      "Luni de personaj principal, coloana sonoră de la {artist}. {title}",
+      "Momente mici, piesă bună. {title} - {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Întâi cafeaua",
+      "Gata, plec",
+      "Mica victorie a zilei",
+      "Mă relaxez",
+      "Coloana sonoră de azi: {title} - {artist}"
+    ],
+    "hashtags": [
+      "ozidinviatamea",
+      "romantizeazativiata",
+      "vlog"
+    ],
+    "visual_direction": "Look aerisit, scăldat în soare, cu o tentă discretă de {mood}.",
+    "asset_requirements": [
+      "Cinci-șase clipuri sau poze din viața de zi cu zi"
+    ]
+  }
+}

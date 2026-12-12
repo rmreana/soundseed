@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "rainy-day-mood",
+    "name": "Rainy day mood",
+    "description": "Cozy, melancholic rain imagery that turns the song into the soundtrack for staying in.",
+    "compatible_moods": [
+      "melancholic",
+      "calm",
+      "sad",
+      "dreamy",
+      "chill",
+      "nostalgic"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "Rain-on-glass close-up with a soft line ('stay in, play this').",
+    "scene_structure": [
+      "Rain on glass with soft line",
+      "Indoor cozy detail",
+      "Street outside in the rain",
+      "Quiet reflective moment on the chorus",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Rain footage",
+      "Warm interior light"
+    ],
+    "editing_style": "Slow crossfades and very gentle zooms; let rain texture breathe.",
+    "audience_traits": [
+      "chill",
+      "emotional",
+      "aesthetic"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Rainy days and {title}",
+      "{title} for a rainy day"
+    ],
+    "hooks": [
+      "Rainy day, {title} on repeat",
+      "Stay in. Play this.",
+      "The kind of rain that makes you think about {theme}"
+    ],
+    "captions": [
+      "Rainy-day playlist: {title} by {artist}.",
+      "Stay cozy. {title} - {artist}"
+    ],
+    "scene_prompts": [
+      "raindrops racing down a window pane, blurred lights behind",
+      "warm blanket and a mug on a windowsill",
+      "umbrellas crossing a wet street from above, {palette_word} tones",
+      "person reading by a rainy window, soft light",
+      "credit frame"
+    ],
+    "scene_texts": [
+      null,
+      "Staying in today",
+      "Let it pour",
+      [
+        "{phrase}",
+        "Rain, tea and {theme}"
+      ],
+      "Rainy day song: {title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "static",
+      "pan_left",
+      "zoom_in",
+      "static"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "rainyday",
+      "cozy",
+      "moodmusic"
+    ],
+    "visual_direction": "Cool rain blues against warm interior {mood} light.",
+    "asset_requirements": [
+      "Rain or window footage (procedural rain textures work)"
+    ],
+    "preferred_segments": [
+      "VERSE",
+      "CHORUS",
+      "BRIDGE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "Atmosferă de zi ploioasă",
+    "description": "Imagini cu ploaie, calde și melancolice, care transformă piesa în coloana sonoră a unei zile petrecute în casă.",
+    "hook_structure": "Prim-plan cu ploaia pe geam și un rând blând („stai în casă, pune asta”).",
+    "scene_structure": [
+      "Ploaie pe geam, cu un rând blând",
+      "Detaliu cald din interior",
+      "Strada de afară, în ploaie",
+      "Moment liniștit de reflecție pe refren",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Imagini cu ploaie",
+      "Lumină caldă de interior"
+    ],
+    "editing_style": "Tranziții lente prin estompare și zoom-uri foarte fine; lasă textura ploii să respire.",
+    "titles": [
+      "Zile ploioase și {title}",
+      "{title} pentru o zi cu ploaie"
+    ],
+    "hooks": [
+      "Zi ploioasă, {title} pe repeat",
+      "Stai în casă. Pune asta.",
+      "Genul de ploaie care te face să te gândești la {theme}"
+    ],
+    "captions": [
+      "Playlist de zi ploioasă: {title} de {artist}.",
+      "Rămâi la căldură. {title} - {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Azi stau în casă",
+      "Lasă să plouă",
+      [
+        "{phrase}",
+        "Ploaie, ceai și {theme}"
+      ],
+      "Piesa zilei ploioase: {title} - {artist}"
+    ],
+    "hashtags": [
+      "ziploioasa",
+      "ploaie",
+      "muzicadestare"
+    ],
+    "visual_direction": "Albastru rece de ploaie în contrast cu lumina caldă din casă, atmosferă de {mood}.",
+    "asset_requirements": [
+      "Imagini cu ploaie sau cu o fereastră (merg și texturile de ploaie procedurale)"
+    ]
+  }
+}

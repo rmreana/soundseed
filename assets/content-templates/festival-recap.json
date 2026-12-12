@@ -1,0 +1,140 @@
+{
+  "format": {
+    "id": "festival-recap",
+    "name": "Festival recap",
+    "description": "High-energy recap of a live night or festival, cut to the drop, selling the feeling of being there.",
+    "compatible_moods": [
+      "euphoric",
+      "energetic",
+      "happy",
+      "intense",
+      "epic"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "Crowd or lights shot with text that names the feeling ('the moment the drop hit').",
+    "scene_structure": [
+      "Crowd-wide opener",
+      "Build-up shots of lights and hands",
+      "Drop: rapid beat-cut montage",
+      "Friends/crowd close-ups",
+      "Afterglow outro"
+    ],
+    "visual_requirements": [
+      "Crowd, stage lights, confetti or lasers",
+      "Motion-rich footage"
+    ],
+    "editing_style": "Accelerating cuts through the build, one cut per beat on the drop, flash transitions.",
+    "audience_traits": [
+      "party",
+      "beat-synced",
+      "high-energy",
+      "music-fans"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title} at full volume",
+      "Festival mode: {title}"
+    ],
+    "hooks": [
+      "The second the drop in {title} hit",
+      "Tell me you've been to a festival without telling me",
+      "This is what {title} sounds like live"
+    ],
+    "captions": [
+      "Who are you seeing this summer? {title} - {artist}",
+      "Play this loud. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "festival crowd with hands up under colourful stage lights, wide shot",
+      "laser beams cutting through haze over a crowd, {palette_word} colours",
+      "confetti cannon burst in slow motion",
+      "close-up of friends singing along with arms around each other",
+      "festival grounds at sunrise, tired happy people walking"
+    ],
+    "scene_texts": [
+      null,
+      "Hands up for the build",
+      "And then the drop",
+      "These people, this night",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "zoom_out",
+      "pan_right",
+      "zoom_in",
+      "zoom_in",
+      "pan_left"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "festival",
+      "rave",
+      "livemusic"
+    ],
+    "visual_direction": "Saturated stage-light {mood} palette, haze, motion blur and flashes.",
+    "asset_requirements": [
+      "Crowd or event footage (user uploads preferred)",
+      "Light/laser abstract visuals"
+    ],
+    "preferred_segments": [
+      "DROP",
+      "BUILD_UP",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Recap de festival",
+    "description": "Recap plin de energie al unei seri live sau al unui festival, tăiat pe drop, care te face să simți că ai fost acolo.",
+    "hook_structure": "Cadru cu mulțimea sau cu luminile și un text care numește senzația („momentul în care a venit drop-ul”).",
+    "scene_structure": [
+      "Deschidere largă pe mulțime",
+      "Crescendo: lumini și mâini ridicate",
+      "Drop: montaj rapid, tăiat pe beat",
+      "Prim-planuri cu prieteni și mulțime",
+      "Final în atmosfera de după"
+    ],
+    "visual_requirements": [
+      "Mulțime, lumini de scenă, confetti sau lasere",
+      "Imagini pline de mișcare"
+    ],
+    "editing_style": "Tăieturi tot mai rapide pe crescendo, o tăietură pe fiecare beat la drop, tranziții cu flash.",
+    "titles": [
+      "{title}, la volum maxim",
+      "Mod festival: {title}"
+    ],
+    "hooks": [
+      "Secunda în care a venit drop-ul din {title}",
+      "Spune-mi că ai fost la festival fără să-mi spui",
+      "Așa sună {title} live"
+    ],
+    "captions": [
+      "Pe cine vezi vara asta? {title} - {artist}",
+      "Dă-l tare. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Mâinile sus pe crescendo",
+      "Și apoi drop-ul",
+      "Oamenii ăștia, noaptea asta",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "festival",
+      "rave",
+      "muzicalive"
+    ],
+    "visual_direction": "Paletă saturată de lumini de scenă, atmosferă de {mood}, fum, motion blur și flash-uri.",
+    "asset_requirements": [
+      "Imagini cu mulțimea sau de la eveniment (de preferat încărcate de utilizator)",
+      "Vizualuri abstracte cu lumini și lasere"
+    ]
+  }
+}

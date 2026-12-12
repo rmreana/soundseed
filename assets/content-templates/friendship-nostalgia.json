@@ -1,0 +1,139 @@
+{
+  "format": {
+    "id": "friendship-nostalgia",
+    "name": "Friendship nostalgia",
+    "description": "Tribute to a friend group: then-and-now memories scored by the song, built to be shared and tagged.",
+    "compatible_moods": [
+      "nostalgic",
+      "happy",
+      "uplifting",
+      "emotional",
+      "playful"
+    ],
+    "suggested_duration_s": [
+      10,
+      20
+    ],
+    "hook_structure": "Text that calls out the viewer's own friends ('tag the people in your version of this').",
+    "scene_structure": [
+      "Call-out text over a group photo",
+      "Old memory",
+      "Inside-joke moment",
+      "Recent memory",
+      "Group shot finale with song credit"
+    ],
+    "visual_requirements": [
+      "Group photos or clips",
+      "Mix of old and recent"
+    ],
+    "editing_style": "Beat-matched photo changes with warm crossfades in the chorus.",
+    "audience_traits": [
+      "friendship",
+      "nostalgia",
+      "relatable"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "To the friends in {title}",
+      "{title} for the group chat"
+    ],
+    "hooks": [
+      "Send this to the friends who'd be in your version of {title}",
+      "Some friendships deserve a soundtrack",
+      "Us, years later, still screaming {title}"
+    ],
+    "captions": [
+      "Tag your people. {title} - {artist}",
+      "For the group chat. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "group of friends squeezed into a photo booth strip, warm film look",
+      "old disposable-camera shot of friends on a rooftop",
+      "friends laughing in a car with windows down, {palette_word} light",
+      "recent dinner table with friends toasting, candles",
+      "wide shot of friends walking together at sunset"
+    ],
+    "scene_texts": [
+      null,
+      "Then",
+      "We still laugh about this",
+      "Now",
+      "For my people: {title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "pan_left",
+      "zoom_in",
+      "pan_right",
+      "zoom_out"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "bestfriends",
+      "friendship",
+      "memories"
+    ],
+    "visual_direction": "Warm film-photo nostalgia with a {mood} grade and soft grain.",
+    "asset_requirements": [
+      "Group photos old and new (user uploads preferred)"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "HOOK",
+      "BRIDGE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Nostalgie cu prietenii",
+    "description": "Un omagiu pentru gașca de prieteni: amintiri de atunci și de acum pe fundalul piesei, făcut ca să fie trimis și să-ți tag-uiești oamenii.",
+    "hook_structure": "Text care îi cheamă pe prietenii privitorului („dă tag oamenilor din versiunea ta”).",
+    "scene_structure": [
+      "Text-provocare peste o poză de grup",
+      "Amintire veche",
+      "Moment cu o glumă de-a voastră",
+      "Amintire recentă",
+      "Final cu poza de grup și creditul piesei"
+    ],
+    "visual_requirements": [
+      "Poze sau clipuri de grup",
+      "Amestec de vechi și recent"
+    ],
+    "editing_style": "Poze schimbate pe ritm, cu tranziții calde prin estompare pe refren.",
+    "titles": [
+      "Pentru prietenii din {title}",
+      "{title} pentru grupul de WhatsApp"
+    ],
+    "hooks": [
+      "Trimite asta prietenilor care ar fi în versiunea ta de {title}",
+      "Unele prietenii merită o coloană sonoră",
+      "Noi, după ani, tot urlând {title}"
+    ],
+    "captions": [
+      "Dă tag oamenilor tăi. {title} - {artist}",
+      "Pentru grupul nostru. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Atunci",
+      "Încă râdem de asta",
+      "Acum",
+      "Pentru oamenii mei: {title} - {artist}"
+    ],
+    "hashtags": [
+      "prieteni",
+      "prietenie",
+      "amintiri"
+    ],
+    "visual_direction": "Nostalgie caldă de poză pe film, cu o tentă de {mood} și granulație fină.",
+    "asset_requirements": [
+      "Poze de grup vechi și noi (de preferat încărcate de utilizator)"
+    ]
+  }
+}

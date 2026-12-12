@@ -1,0 +1,138 @@
+{
+  "format": {
+    "id": "dramatic-reveal",
+    "name": "Dramatic reveal",
+    "description": "Builds tension with a covered or delayed subject, then reveals it exactly on the drop.",
+    "compatible_moods": [
+      "intense",
+      "epic",
+      "confident",
+      "mysterious",
+      "dark",
+      "energetic"
+    ],
+    "suggested_duration_s": [
+      6,
+      15
+    ],
+    "hook_structure": "Teasing text promising a payoff ('wait for it') over an obscured shot.",
+    "scene_structure": [
+      "Teaser text over obscured shot",
+      "Tension build: slow push-in",
+      "Second tension beat",
+      "Reveal exactly on the drop",
+      "Hold on the reveal with song credit"
+    ],
+    "visual_requirements": [
+      "A subject that can be hidden then revealed",
+      "Lighting change at the reveal"
+    ],
+    "editing_style": "Slow push-ins during the build, hard cut + flash at the reveal.",
+    "audience_traits": [
+      "transformation",
+      "cinematic",
+      "high-energy"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Wait for it: {title}",
+      "The {title} reveal"
+    ],
+    "hooks": [
+      "Wait for the drop in {title}",
+      "Don't skip. The reveal is on the beat.",
+      "This is what {title} looks like"
+    ],
+    "captions": [
+      "Worth the wait? {title} - {artist}",
+      "Drop timing is everything. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "silhouette behind a frosted glass door, backlight",
+      "slow push-in on a covered object under fabric, moody light",
+      "flickering light in a dark hallway",
+      "bright flash reveal of a figure in bold {palette_word} light",
+      "confident hero pose, clean background"
+    ],
+    "scene_texts": [
+      null,
+      "Not yet...",
+      "Almost...",
+      "Now.",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "zoom_in",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "waitforit",
+      "reveal",
+      "transformation"
+    ],
+    "visual_direction": "Dark, suspenseful frames that burst into a bright {mood} palette at the reveal.",
+    "asset_requirements": [
+      "One subject that can be hidden then shown (outfit, place, person, product)"
+    ],
+    "preferred_segments": [
+      "DROP",
+      "BUILD_UP"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Dezvăluire dramatică",
+    "description": "Construiește tensiune cu un subiect acoperit sau ținut ascuns, apoi îl dezvăluie exact pe drop.",
+    "hook_structure": "Text care promite o răsplată („stai să vezi”) peste un cadru ascuns.",
+    "scene_structure": [
+      "Text-teaser peste un cadru ascuns",
+      "Tensiune: apropiere lentă",
+      "Al doilea moment de tensiune",
+      "Dezvăluire exact pe drop",
+      "Cadru ținut pe dezvăluire, cu creditul piesei"
+    ],
+    "visual_requirements": [
+      "Un subiect care poate fi ascuns, apoi dezvăluit",
+      "Schimbare de lumină la dezvăluire"
+    ],
+    "editing_style": "Apropieri lente în timpul crescendoului, tăietură bruscă + flash la dezvăluire.",
+    "titles": [
+      "Stai să vezi: {title}",
+      "Marea dezvăluire: {title}"
+    ],
+    "hooks": [
+      "Așteaptă drop-ul din {title}",
+      "Nu da skip. Dezvăluirea vine pe beat.",
+      "Așa arată {title}"
+    ],
+    "captions": [
+      "A meritat așteptarea? {title} - {artist}",
+      "Totul ține de momentul drop-ului. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Încă nu...",
+      "Aproape...",
+      "Acum.",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "staisavezi",
+      "dezvaluire",
+      "transformare"
+    ],
+    "visual_direction": "Cadre întunecate, pline de suspans, care explodează la dezvăluire într-o paletă luminoasă, plină de {mood}.",
+    "asset_requirements": [
+      "Un subiect care poate fi ascuns, apoi arătat (ținută, loc, persoană, produs)"
+    ]
+  }
+}

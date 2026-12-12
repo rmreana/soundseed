@@ -1,0 +1,138 @@
+{
+  "format": {
+    "id": "release-countdown",
+    "name": "Release countdown",
+    "description": "Teaser that counts down to (or announces) the release, revealing a slice of the song as the reward.",
+    "compatible_moods": [
+      "mysterious",
+      "intense",
+      "epic",
+      "dark",
+      "confident",
+      "energetic"
+    ],
+    "suggested_duration_s": [
+      6,
+      15
+    ],
+    "hook_structure": "Countdown number or 'out now' text over a dark frame.",
+    "scene_structure": [
+      "Dark frame with countdown/announce text",
+      "Glimpse of artwork or artist",
+      "Build with flashes",
+      "Hook reveal",
+      "Release card"
+    ],
+    "visual_requirements": [
+      "Cover art or artist imagery",
+      "Dark backgrounds"
+    ],
+    "editing_style": "Flash cuts during the build, clean hold on the release card.",
+    "audience_traits": [
+      "music-fans",
+      "cinematic"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title} is here",
+      "Countdown: {title}"
+    ],
+    "hooks": [
+      "{title} by {artist}: out now",
+      "You've been waiting for this one",
+      "The first listen of {title}"
+    ],
+    "captions": [
+      "Out now. {title} - {artist}",
+      "Pre-save, play, repeat. {title} by {artist}"
+    ],
+    "scene_prompts": [
+      "pitch-black frame with a thin light leak, grain",
+      "partial glimpse of album artwork under moving light, {palette_word} tones",
+      "strobe flashes on a silhouette",
+      "artist silhouette with the hook moment",
+      "clean release card with title and artist"
+    ],
+    "scene_texts": [
+      null,
+      "Something {mood} this way comes",
+      "Turn it up",
+      "The hook:",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "zoom_in",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "outnow",
+      "newmusic",
+      "newrelease"
+    ],
+    "visual_direction": "Dark, high-contrast teaser look with a single {mood} accent colour.",
+    "asset_requirements": [
+      "Cover art or artist portrait (user upload)"
+    ],
+    "preferred_segments": [
+      "HOOK",
+      "DROP",
+      "INTRO"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Numărătoare până la lansare",
+    "description": "Teaser care numără invers până la lansare (sau o anunță) și dezvăluie o bucată din piesă ca recompensă.",
+    "hook_structure": "Un număr de numărătoare inversă sau textul „a apărut” peste un cadru întunecat.",
+    "scene_structure": [
+      "Cadru întunecat cu numărătoarea sau anunțul",
+      "O privire scurtă spre copertă sau artist",
+      "Tensiune care crește, cu flash-uri",
+      "Dezvăluirea hook-ului",
+      "Cartonașul de lansare"
+    ],
+    "visual_requirements": [
+      "Coperta piesei sau imagini cu artistul",
+      "Fundaluri întunecate"
+    ],
+    "editing_style": "Tăieturi rapide cu flash-uri în partea de build, apoi cadru fix și curat pe cartonașul de lansare.",
+    "titles": [
+      "{title} a apărut",
+      "Numărătoare inversă: {title}"
+    ],
+    "hooks": [
+      "{title} de {artist}: a apărut",
+      "Pe asta ai tot așteptat-o",
+      "Prima ascultare din {title}"
+    ],
+    "captions": [
+      "A apărut. {title} - {artist}",
+      "Salvează, ascultă, repetă. {title} de {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Vine ceva plin de {mood}",
+      "Dă mai tare",
+      "Hook-ul:",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "piesanoua",
+      "muzicanoua",
+      "lansare"
+    ],
+    "visual_direction": "Teaser întunecat, cu contrast puternic și o singură culoare de accent, în atmosferă de {mood}.",
+    "asset_requirements": [
+      "Coperta piesei sau un portret al artistului (încărcat de tine)"
+    ]
+  }
+}

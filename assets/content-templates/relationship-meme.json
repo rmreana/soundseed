@@ -1,0 +1,134 @@
+{
+  "format": {
+    "id": "relationship-meme",
+    "name": "Relationship meme",
+    "description": "Two-beat meme format contrasting what one partner says vs. what the song says they really mean.",
+    "compatible_moods": [
+      "playful",
+      "romantic",
+      "happy",
+      "energetic",
+      "nostalgic"
+    ],
+    "suggested_duration_s": [
+      6,
+      12
+    ],
+    "hook_structure": "Setup text that names a relationship moment, punchline lands on the beat.",
+    "scene_structure": [
+      "Setup text over a neutral shot",
+      "Punchline reveal on the beat",
+      "Reaction close-up",
+      "Song credit outro"
+    ],
+    "visual_requirements": [
+      "Two contrasting shots or stills",
+      "Bold readable text"
+    ],
+    "editing_style": "Hard cut on the beat for the punchline; big text, fast pacing.",
+    "audience_traits": [
+      "relationship",
+      "humor",
+      "romantic"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "Them vs. '{title}'",
+      "What they said / what {artist} said"
+    ],
+    "hooks": [
+      "Them: 'I'm fine.' The song playing in their head:",
+      "When they say 'it's whatever' but {title} is on repeat",
+      "Tag the one who made you play {title}"
+    ],
+    "captions": [
+      "Tag them. You know who. {title} - {artist}",
+      "{title} said what we were all thinking."
+    ],
+    "scene_prompts": [
+      "two coffee mugs on a kitchen counter in morning light, one untouched",
+      "phone screen with a 'typing...' bubble, warm bokeh background",
+      "close-up of someone side-eyeing the camera, playful lighting",
+      "couple silhouettes on a sofa, {palette_word} ambient light"
+    ],
+    "scene_texts": [
+      null,
+      "What it really means:",
+      "Every. Single. Time.",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "zoom_in",
+      "zoom_in",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "relationshipmemes",
+      "couplegoals",
+      "relatable"
+    ],
+    "visual_direction": "Bright, high-contrast meme framing with chunky captions and a {mood} accent colour.",
+    "asset_requirements": [
+      "Two simple contrasting shots (setup and reaction)",
+      "Optional couple or friend footage"
+    ],
+    "preferred_segments": [
+      "HOOK",
+      "CHORUS",
+      "DROP"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Meme de cuplu",
+    "description": "Meme în doi timpi: ce spune un partener versus ce zice piesa că vrea, de fapt, să spună.",
+    "hook_structure": "Un text de setup care numește un moment din relație, iar poanta cade pe beat.",
+    "scene_structure": [
+      "Text de setup peste un cadru neutru",
+      "Poanta dezvăluită pe beat",
+      "Reacție în prim-plan",
+      "Final cu numele piesei"
+    ],
+    "visual_requirements": [
+      "Două cadre sau poze în contrast",
+      "Text mare, ușor de citit"
+    ],
+    "editing_style": "Tăietură bruscă pe beat la poantă; text mare, ritm alert.",
+    "titles": [
+      "El/ea vs. „{title}”",
+      "Ce a zis el/ea / ce a zis {artist}"
+    ],
+    "hooks": [
+      "El/ea: „Sunt bine.” Piesa din capul lui/ei:",
+      "Când zice „nu contează”, dar are {title} pe repeat",
+      "Dă-i tag celui din cauza căruia asculți {title}"
+    ],
+    "captions": [
+      "Dă-i tag. Știi tu cui. {title} - {artist}",
+      "{title} a zis exact ce gândeam toți."
+    ],
+    "scene_texts": [
+      null,
+      "Ce înseamnă de fapt:",
+      "De. Fiecare. Dată.",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "memecuplu",
+      "relatii",
+      "cuplu"
+    ],
+    "visual_direction": "Cadre de meme luminoase, cu contrast puternic, texte groase și o culoare de accent plină de {mood}.",
+    "asset_requirements": [
+      "Două cadre simple în contrast (setup și reacție)",
+      "Opțional, filmări cu cuplul sau cu prieteni"
+    ]
+  }
+}

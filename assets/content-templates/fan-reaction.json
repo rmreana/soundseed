@@ -1,0 +1,139 @@
+{
+  "format": {
+    "id": "fan-reaction",
+    "name": "First-listen reaction",
+    "description": "Someone hearing the song for the first time, with the reaction peaking on the hook.",
+    "compatible_moods": [
+      "energetic",
+      "euphoric",
+      "emotional",
+      "playful",
+      "intense",
+      "happy"
+    ],
+    "suggested_duration_s": [
+      6,
+      15
+    ],
+    "hook_structure": "'Playing {song} for my friend for the first time' text over a neutral face.",
+    "scene_structure": [
+      "Neutral face with setup text",
+      "First hint of reaction",
+      "Hook hits: big reaction",
+      "Replay request",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Face close-ups with expression",
+      "Headphones or speakers"
+    ],
+    "editing_style": "Hold on faces, cut on the hook; captions carry the context.",
+    "audience_traits": [
+      "music-fans",
+      "humor",
+      "relatable"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "First listen: {title}",
+      "Reacting to {title}"
+    ],
+    "hooks": [
+      "Playing {title} for my friend for the first time",
+      "Watch their face when the hook of {title} hits",
+      "First listen vs. tenth listen"
+    ],
+    "captions": [
+      "Their face says it all. {title} - {artist}",
+      "Show someone {title} and film it."
+    ],
+    "scene_prompts": [
+      "person with headphones looking neutral, plain background",
+      "eyebrows raising, slight smile, close-up",
+      "big reaction moment with hands on head, {palette_word} light",
+      "pointing at the phone asking to replay",
+      "credit frame"
+    ],
+    "scene_texts": [
+      null,
+      "First listen...",
+      "Then this part hits",
+      "Again. Right now.",
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "zoom_in",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "reaction",
+      "firstlisten",
+      "newmusic"
+    ],
+    "visual_direction": "Clean, bright face-forward framing with a {mood} accent.",
+    "asset_requirements": [
+      "Reaction footage of a real listener (user-shot)"
+    ],
+    "preferred_segments": [
+      "HOOK",
+      "DROP",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Reacție la prima ascultare",
+    "description": "Cineva aude piesa pentru prima dată, iar reacția atinge apogeul pe refren.",
+    "hook_structure": "Textul „Îi pun piesa prietenului meu pentru prima dată” peste o expresie neutră.",
+    "scene_structure": [
+      "Față neutră cu textul de context",
+      "Primul semn de reacție",
+      "Intră refrenul: reacție puternică",
+      "Cere s-o mai asculte o dată",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Prim-planuri pe fețe expresive",
+      "Căști sau boxe"
+    ],
+    "editing_style": "Cadre ținute pe fețe, tăietură pe refren; textele de pe ecran dau contextul.",
+    "titles": [
+      "Prima ascultare: {title}",
+      "Reacție la {title}"
+    ],
+    "hooks": [
+      "Îi pun {title} prietenului meu pentru prima dată",
+      "Uită-te la fața lui când intră refrenul din {title}",
+      "Prima ascultare vs. a zecea"
+    ],
+    "captions": [
+      "Fața spune tot. {title} - {artist}",
+      "Arată-i cuiva {title} și filmează reacția."
+    ],
+    "scene_texts": [
+      null,
+      "Prima ascultare...",
+      "Apoi vine partea asta",
+      "Încă o dată. Acum.",
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "reactie",
+      "primaascultare",
+      "muzicanoua"
+    ],
+    "visual_direction": "Încadrare curată, luminoasă, centrată pe față, cu un accent de culoare și atmosferă de {mood}.",
+    "asset_requirements": [
+      "Imagini cu reacția unui ascultător real (filmate de utilizator)"
+    ]
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "format": {
+    "id": "aesthetic-broll",
+    "name": "Aesthetic B-roll",
+    "description": "Slow, textured B-roll of beautiful details with no story, built to be looped and saved as a mood.",
+    "compatible_moods": [
+      "dreamy",
+      "chill",
+      "calm",
+      "romantic",
+      "melancholic",
+      "nostalgic"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "A single gorgeous detail shot with a two-word mood label.",
+    "scene_structure": [
+      "Detail shot with mood label",
+      "Texture close-up",
+      "Light and shadow play",
+      "Slow movement shot",
+      "Loopable closing frame"
+    ],
+    "visual_requirements": [
+      "Macro and detail shots",
+      "Soft natural light"
+    ],
+    "editing_style": "Long holds, slow motion, crossfades; designed to loop seamlessly.",
+    "audience_traits": [
+      "aesthetic",
+      "visual",
+      "chill"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title}, as a mood",
+      "{title} aesthetic"
+    ],
+    "hooks": [
+      "{title} but make it an aesthetic",
+      "This song looks like this",
+      "Save this for when you need {mood} energy"
+    ],
+    "captions": [
+      "Mood: {title} by {artist}.",
+      "Loop it. {title} - {artist}"
+    ],
+    "scene_prompts": [
+      "macro shot of light through a glass of water, caustics on a table",
+      "linen fabric moving in a breeze by a window",
+      "shadows of leaves on a wall, {palette_word} tones",
+      "slow-motion steam rising from a cup",
+      "candle flame in soft focus"
+    ],
+    "scene_texts": [
+      null,
+      "Some songs feel like {theme}",
+      "Slow motion, {mood} mood",
+      [
+        "{phrase}",
+        "Let it play out"
+      ],
+      "Sound on: {title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "pan_right",
+      "static",
+      "zoom_out",
+      "zoom_in"
+    ],
+    "transition": "crossfade",
+    "hashtags": [
+      "aesthetic",
+      "moodboard",
+      "vibes"
+    ],
+    "visual_direction": "Soft, low-contrast {mood} palette with film grain and lots of texture.",
+    "asset_requirements": [
+      "Four to five detail/texture shots (procedural textures work)"
+    ],
+    "preferred_segments": [
+      "INTRO",
+      "VERSE",
+      "CHORUS"
+    ],
+    "energy_levels": [
+      "low",
+      "medium"
+    ]
+  },
+  "ro": {
+    "name": "B-roll estetic",
+    "description": "B-roll lent, plin de textură, cu detalii frumoase și fără poveste, gândit să ruleze în buclă și să fie salvat ca stare.",
+    "hook_structure": "Un singur cadru-detaliu superb, cu o etichetă de stare din două cuvinte.",
+    "scene_structure": [
+      "Cadru-detaliu cu eticheta de stare",
+      "Prim-plan pe textură",
+      "Joc de lumini și umbre",
+      "Cadru cu mișcare lentă",
+      "Cadru final care se poate relua în buclă"
+    ],
+    "visual_requirements": [
+      "Cadre macro și de detaliu",
+      "Lumină naturală, difuză"
+    ],
+    "editing_style": "Cadre ținute mult, slow motion, tranziții prin estompare; gândit să ruleze în buclă fără cusur.",
+    "titles": [
+      "{title}, ca stare",
+      "{title}, varianta estetică"
+    ],
+    "hooks": [
+      "{title}, dar în variantă estetică",
+      "Piesa asta arată cam așa",
+      "Salvează-l pentru când ai nevoie de {mood}"
+    ],
+    "captions": [
+      "Starea zilei: {title} de {artist}.",
+      "Lasă-l în buclă. {title} - {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Unele piese sunt ca {theme}",
+      "Slow motion, atmosferă de {mood}",
+      [
+        "{phrase}",
+        "Las-o să curgă"
+      ],
+      "Cu sonorul pornit: {title} - {artist}"
+    ],
+    "hashtags": [
+      "estetic",
+      "moodboard",
+      "atmosfera"
+    ],
+    "visual_direction": "Paletă moale, cu contrast scăzut, atmosferă de {mood}, granulație de film și multă textură.",
+    "asset_requirements": [
+      "Patru-cinci cadre de detaliu sau textură (merg și texturile procedurale)"
+    ]
+  }
+}

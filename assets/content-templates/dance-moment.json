@@ -1,0 +1,138 @@
+{
+  "format": {
+    "id": "dance-moment",
+    "name": "Dance moment",
+    "description": "Simple, repeatable movement moment built around the song's most rhythmic section.",
+    "compatible_moods": [
+      "energetic",
+      "playful",
+      "happy",
+      "euphoric",
+      "confident"
+    ],
+    "suggested_duration_s": [
+      6,
+      15
+    ],
+    "hook_structure": "Invitation text ('learn this in 10 seconds') over the first move.",
+    "scene_structure": [
+      "Invitation text over first move",
+      "Move two on the beat",
+      "Move three on the beat",
+      "Full sequence at tempo",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Full-body framing",
+      "Clean background"
+    ],
+    "editing_style": "Static camera, full-body framing, cuts only between sequence repeats.",
+    "audience_traits": [
+      "party",
+      "humor",
+      "beat-synced"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title}: the move",
+      "Move to {title}"
+    ],
+    "hooks": [
+      "Learn this move to {title}",
+      "The {title} move, slowed down",
+      "Try this when the hook of {title} hits"
+    ],
+    "captions": [
+      "Try it and tag a friend. {title} - {artist}",
+      "Step by step to {title} by {artist}."
+    ],
+    "scene_prompts": [
+      "full-body dancer in a bright studio, clean white wall",
+      "same dancer mid-move with motion blur, {palette_word} light",
+      "close-up of feet stepping on the beat",
+      "two friends doing the move together in a living room",
+      "credit frame"
+    ],
+    "scene_texts": [
+      null,
+      "Step 1: on the beat",
+      "Step 2: hit the turn",
+      "Now all together",
+      "Try it to {title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "static",
+      "zoom_in",
+      "zoom_out",
+      "static"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "dance",
+      "dancemove",
+      "choreo"
+    ],
+    "visual_direction": "Bright, clean studio light with a bold {mood} accent.",
+    "asset_requirements": [
+      "Full-body dance footage (user-shot)"
+    ],
+    "preferred_segments": [
+      "HOOK",
+      "CHORUS",
+      "DROP"
+    ],
+    "energy_levels": [
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Momentul de dans",
+    "description": "Un moment de mișcare simplu, ușor de repetat, construit pe cea mai ritmată parte a piesei.",
+    "hook_structure": "Text-invitație („învață asta în 10 secunde”) peste prima mișcare.",
+    "scene_structure": [
+      "Text-invitație peste prima mișcare",
+      "A doua mișcare, pe beat",
+      "A treia mișcare, pe beat",
+      "Toată secvența, în tempo",
+      "Credit"
+    ],
+    "visual_requirements": [
+      "Încadrare pe tot corpul",
+      "Fundal curat"
+    ],
+    "editing_style": "Cameră fixă, încadrare pe tot corpul, tăieturi doar între repetările secvenței.",
+    "titles": [
+      "{title}: mișcarea",
+      "Mișcă-te pe {title}"
+    ],
+    "hooks": [
+      "Învață mișcarea asta pe {title}",
+      "Mișcarea din {title}, cu încetinitorul",
+      "Încearc-o când intră refrenul din {title}"
+    ],
+    "captions": [
+      "Încearcă și dă-i tag unui prieten. {title} - {artist}",
+      "Pas cu pas pe {title} de {artist}."
+    ],
+    "scene_texts": [
+      null,
+      "Pasul 1: pe beat",
+      "Pasul 2: întoarcerea",
+      "Acum totul împreună",
+      "Încearcă pe {title} - {artist}"
+    ],
+    "hashtags": [
+      "dans",
+      "coregrafie",
+      "pasidedans"
+    ],
+    "visual_direction": "Lumină de studio curată și puternică, cu un accent de culoare îndrăzneț și atmosferă de {mood}.",
+    "asset_requirements": [
+      "Imagini cu dans, pe tot corpul (filmate de utilizator)"
+    ]
+  }
+}

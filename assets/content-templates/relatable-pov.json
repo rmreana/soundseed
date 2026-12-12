@@ -1,0 +1,143 @@
+{
+  "format": {
+    "id": "relatable-pov",
+    "name": "Relatable POV",
+    "description": "First-person 'POV' clip that drops the viewer into a familiar emotional moment the song soundtracks.",
+    "compatible_moods": [
+      "melancholic",
+      "sad",
+      "emotional",
+      "nostalgic",
+      "happy",
+      "playful",
+      "romantic"
+    ],
+    "suggested_duration_s": [
+      7,
+      15
+    ],
+    "hook_structure": "On-screen 'POV:' line naming a specific, everyday situation in the first second.",
+    "scene_structure": [
+      "POV caption over a first-person establishing shot",
+      "Close detail that makes the situation specific",
+      "Reaction beat timed to the lyric or drop",
+      "Lingering final frame with song credit"
+    ],
+    "visual_requirements": [
+      "Handheld first-person footage or stills",
+      "Natural, unpolished lighting"
+    ],
+    "editing_style": "Minimal cuts, handheld feel, text appears instantly; let the music carry the emotion.",
+    "audience_traits": [
+      "relatable",
+      "emotional",
+      "humor"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "POV: {theme}",
+      "The '{title}' POV"
+    ],
+    "hooks": [
+      "POV: {title} comes on right when you're {theme}",
+      "POV: you finally admit it's about {theme}",
+      "POV: {artist} just described your week"
+    ],
+    "captions": [
+      "{title} by {artist} for everyone who's been there.",
+      "If this isn't you, send it to who it is. {title} - {artist}"
+    ],
+    "scene_prompts": [
+      "first-person view from a bed at night, phone screen glow on the ceiling, soft blue light",
+      "close-up of a hand hovering over an unsent message, shallow depth of field, {palette_word} tones",
+      "window with rain streaks and city lights out of focus, slow push-in",
+      "empty room in warm lamp light, quiet still frame"
+    ],
+    "scene_texts": [
+      null,
+      "You know this feeling",
+      [
+        "{phrase}",
+        "...and it's {theme} all over again"
+      ],
+      "{title} - {artist}"
+    ],
+    "motions": [
+      "static",
+      "zoom_in",
+      "zoom_in",
+      "zoom_out"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "pov",
+      "relatable",
+      "newmusic"
+    ],
+    "visual_direction": "Intimate first-person framing, {mood} colour grade, nothing staged.",
+    "asset_requirements": [
+      "First-person phone footage or stills of an everyday setting",
+      "One close detail shot (hands, phone, window)"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "HOOK",
+      "VERSE"
+    ],
+    "energy_levels": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "POV în care te regăsești",
+    "description": "Clip „POV” la persoana întâi care îl aruncă pe privitor într-un moment emoțional cunoscut, pe fundalul piesei.",
+    "hook_structure": "Un text „POV:” pe ecran care numește o situație concretă, de zi cu zi, chiar din prima secundă.",
+    "scene_structure": [
+      "Text POV peste un cadru de deschidere la persoana întâi",
+      "Detaliu de aproape care face situația concretă",
+      "Reacție sincronizată cu versul sau cu drop-ul",
+      "Cadru final lăsat să respire, cu numele piesei"
+    ],
+    "visual_requirements": [
+      "Filmări sau poze din mână, la persoana întâi",
+      "Lumină naturală, nelucrată"
+    ],
+    "editing_style": "Tăieturi puține, senzație de cameră ținută în mână, textul apare instant; lasă muzica să ducă emoția.",
+    "titles": [
+      "POV: totul e despre {theme}",
+      "POV-ul „{title}”"
+    ],
+    "hooks": [
+      "POV: pornește {title} exact când te gândești la {theme}",
+      "POV: recunoști în sfârșit că e despre {theme}",
+      "POV: {artist} tocmai ți-a descris săptămâna"
+    ],
+    "captions": [
+      "{title} de {artist}, pentru toți cei care au trecut prin asta.",
+      "Dacă nu ești tu, trimite-i-o cui e. {title} - {artist}"
+    ],
+    "scene_texts": [
+      null,
+      "Știi sentimentul ăsta",
+      [
+        "{phrase}",
+        "...și iar e vorba de {theme}"
+      ],
+      "{title} - {artist}"
+    ],
+    "hashtags": [
+      "pov",
+      "ma_regasesc",
+      "muzicanoua"
+    ],
+    "visual_direction": "Cadre intime la persoana întâi, culori pline de {mood}, nimic regizat.",
+    "asset_requirements": [
+      "Filmări sau poze cu telefonul, la persoana întâi, într-un loc obișnuit",
+      "Un cadru de detaliu (mâini, telefon, fereastră)"
+    ]
+  }
+}

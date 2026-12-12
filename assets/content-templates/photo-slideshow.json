@@ -1,0 +1,146 @@
+{
+  "format": {
+    "id": "photo-slideshow",
+    "name": "Photo slideshow",
+    "description": "Camera-roll slideshow where each photo lands on a beat, telling a loose story of a time period.",
+    "compatible_moods": [
+      "nostalgic",
+      "happy",
+      "uplifting",
+      "romantic",
+      "chill",
+      "emotional"
+    ],
+    "suggested_duration_s": [
+      8,
+      20
+    ],
+    "hook_structure": "First photo plus a caption that frames the period ('summer 2024 in 10 photos').",
+    "scene_structure": [
+      "Cover photo with framing caption",
+      "Photo on beat",
+      "Photo on beat",
+      "Photo on beat",
+      "Final photo with song credit"
+    ],
+    "visual_requirements": [
+      "Personal-feeling photos",
+      "Consistent aspect ratio"
+    ],
+    "editing_style": "One photo per beat or bar, gentle Ken Burns motion, no transitions longer than a beat.",
+    "audience_traits": [
+      "nostalgia",
+      "friendship",
+      "lifestyle"
+    ],
+    "provenance": "Curated by the Soundseed team as a reusable creative pattern; not a verified live trend."
+  },
+  "demo": {
+    "titles": [
+      "{title}: the camera roll",
+      "A year in photos, scored by {title}"
+    ],
+    "hooks": [
+      "This year in photos but {title} is playing",
+      "My camera roll if it had a soundtrack: {title}",
+      "Every photo from the era of {theme}"
+    ],
+    "captions": [
+      "Dump your camera roll to {title} by {artist}.",
+      "Photos I'll never delete. Soundtrack: {title}"
+    ],
+    "scene_prompts": [
+      "casual candid photo of friends laughing at a picnic, film camera look",
+      "blurry night photo with flash, friends dancing, {palette_word} colour cast",
+      "beach sunset snapshot with a friend in silhouette",
+      "mirror selfie in a cozy room, warm light",
+      "car window view of a highway at dusk"
+    ],
+    "scene_texts": [
+      null,
+      "Where it started",
+      "The good parts",
+      [
+        "{phrase}",
+        "All of it was {theme}"
+      ],
+      "Soundtrack: {title} - {artist}"
+    ],
+    "motions": [
+      "zoom_in",
+      "pan_right",
+      "zoom_out",
+      "pan_left",
+      "zoom_in"
+    ],
+    "transition": "cut",
+    "hashtags": [
+      "photodump",
+      "cameraroll",
+      "memories"
+    ],
+    "visual_direction": "Film-camera snapshot look, {mood} colour cast, soft vignette.",
+    "asset_requirements": [
+      "Five or more personal photos (user uploads work best)"
+    ],
+    "preferred_segments": [
+      "CHORUS",
+      "VERSE",
+      "HOOK"
+    ],
+    "energy_levels": [
+      "low",
+      "medium",
+      "high"
+    ]
+  },
+  "ro": {
+    "name": "Slideshow cu poze",
+    "description": "Slideshow din galeria telefonului în care fiecare poză cade pe beat și spune povestea unei perioade.",
+    "hook_structure": "Prima poză plus un text care fixează perioada („vara lui 2024 în 10 poze”).",
+    "scene_structure": [
+      "Poza de copertă cu textul de context",
+      "Poză pe beat",
+      "Poză pe beat",
+      "Poză pe beat",
+      "Ultima poză, cu numele piesei"
+    ],
+    "visual_requirements": [
+      "Poze care par personale",
+      "Același format de imagine peste tot"
+    ],
+    "editing_style": "O poză pe beat sau pe măsură, mișcare lentă tip Ken Burns, nicio tranziție mai lungă de un beat.",
+    "titles": [
+      "{title}: galeria mea",
+      "Un an în poze, pe {title}"
+    ],
+    "hooks": [
+      "Anul ăsta în poze, dar pe fundal e {title}",
+      "Galeria mea, dacă ar avea coloană sonoră: {title}",
+      "Toate pozele din perioada cu {theme}"
+    ],
+    "captions": [
+      "Fă-ți photo dump-ul pe {title} de {artist}.",
+      "Poze pe care n-o să le șterg niciodată. Coloana sonoră: {title}"
+    ],
+    "scene_texts": [
+      null,
+      "De aici a pornit",
+      "Părțile frumoase",
+      [
+        "{phrase}",
+        "Totul a fost despre {theme}"
+      ],
+      "Coloana sonoră: {title} - {artist}"
+    ],
+    "hashtags": [
+      "photodump",
+      "amintiri",
+      "galeriamea"
+    ],
+    "visual_direction": "Aspect de poză făcută cu aparat pe film, nuanțe pline de {mood}, vignetă discretă.",
+    "asset_requirements": [
+      "Cel puțin cinci poze personale (merg cel mai bine cele încărcate de tine)"
+    ]
+  }
+}
