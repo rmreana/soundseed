@@ -249,7 +249,7 @@ const WaveBars = memo(function WaveBars({ peaks }: { peaks: number[] }) {
     >
       {peaks.map((v, i) => {
         const h = clamp(Number.isFinite(v) ? v : 0, 0, 1) * 92 + 2;
-        return <rect key={i} x={i + 0.15} width={0.7} y={(100 - h) / 2} height={h} fill="#3a3a46" />;
+        return <rect key={i} x={i + 0.15} width={0.7} y={(100 - h) / 2} height={h} fill="#5c5c66" />;
       })}
     </svg>
   );
@@ -266,12 +266,12 @@ export function EnergyCurve({ energy: raw, label }: { energy: number[]; label: s
     <svg viewBox="0 0 1000 100" preserveAspectRatio="none" className="h-24 w-full" role="img" aria-label={label}>
       <defs>
         <linearGradient id="energy-fill" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0%" stopColor="#9d8cff" stopOpacity="0.35" />
-          <stop offset="100%" stopColor="#9d8cff" stopOpacity="0" />
+          <stop offset="0%" stopColor="#f472b6" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#f472b6" stopOpacity="0" />
         </linearGradient>
       </defs>
       <polygon points={`0,100 ${pts} 1000,100`} fill="url(#energy-fill)" />
-      <polyline points={pts} fill="none" stroke="#9d8cff" strokeWidth="2" vectorEffect="non-scaling-stroke" />
+      <polyline points={pts} fill="none" stroke="#f472b6" strokeWidth="2" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }

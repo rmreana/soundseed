@@ -1,41 +1,47 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------------
-   Soundseed design tokens — dark-first.
-   Layers: ink-0 (page) → ink-1 (surface) → ink-2 (raised) → ink-3 (control).
-   Accent: acid lime (primary actions, live signal). Secondary: ultraviolet.
+   Soundseed design tokens — dark editorial.
+   Layers: ink-0 (page, #212121 charcoal) → ink-1 (surface) → ink-2 (raised) → ink-3 (control).
+   Accent: hot pink (primary actions). Secondary ("violet" token): soft pink for labels and accents.
+   Display headings: tight sans; emphasis words: italic serif in soft pink (.serif-accent).
 --------------------------------------------------------------------------- */
 @theme inline {
-  --color-ink-0: #09090b;
-  --color-ink-1: #111114;
-  --color-ink-2: #18181d;
-  --color-ink-3: #222229;
-  --color-ink-4: #2e2e37;
-  --color-line: #2a2a33;
-  --color-line-strong: #3a3a46;
+  --color-ink-0: #212121;
+  --color-ink-1: #2f2f31;
+  --color-ink-2: #363639;
+  --color-ink-3: #3e3e42;
+  --color-ink-4: #48484d;
+  --color-line: #3c3c40;
+  --color-line-strong: #4c4c52;
 
-  --color-fg: #f4f3ef;
-  --color-fg-muted: #b0afb8;
-  --color-fg-subtle: #8a8995;
+  --color-fg: #f5f5f7;
+  --color-fg-muted: #b4b4bc;
+  --color-fg-subtle: #9a9aa4;
 
-  --color-accent: #d4ff3a;
-  --color-accent-strong: #e4ff7a;
-  --color-accent-ink: #0b0f00;
-  --color-accent-soft: rgb(212 255 58 / 0.12);
+  --color-accent: #ff1a8c;
+  --color-accent-strong: #ff4da6;
+  --color-accent-ink: #1a000c;
+  --color-accent-soft: rgb(255 26 140 / 0.12);
 
-  --color-violet: #9d8cff;
-  --color-violet-soft: rgb(157 140 255 / 0.14);
+  --color-violet: #f472b6;
+  --color-violet-soft: rgb(244 114 182 / 0.12);
+
+  --color-maroon: #33202a;
+  --color-maroon-2: #44202f;
+  --color-maroon-line: #6e2a4c;
 
   --color-success: #4ade80;
   --color-warning: #fbbf24;
   --color-danger: #ff6b6b;
   --color-danger-soft: rgb(255 107 107 / 0.12);
 
-  --font-display: var(--font-bricolage-ext), var(--font-bricolage), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-inter-ext), var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Iowan Old Style", "New York", "Palatino Linotype", Palatino, ui-serif, Georgia, serif;
   --font-sans: var(--font-inter-ext), var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  --radius-card: 1.25rem;
+  --radius-card: 0.875rem;
 
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-pulse-soft: pulse-soft 1.8s ease-in-out infinite;
@@ -95,7 +101,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.035em;
   }
   dialog::backdrop {
     background: rgb(0 0 0 / 0.7);
@@ -105,9 +111,50 @@
 
 @layer components {
   .grain {
-    background-image:
-      radial-gradient(60rem 30rem at 85% -10%, rgb(157 140 255 / 0.14), transparent 60%),
-      radial-gradient(40rem 24rem at 0% 0%, rgb(212 255 58 / 0.08), transparent 60%);
+    background-image: none;
+  }
+  /* Italic serif emphasis word in a heading ("A whole campaign.") */
+  .serif-accent {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    color: var(--color-violet);
+  }
+  /* Small mono uppercase label in soft pink ("HOW IT WORKS") */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-violet);
+  }
+  /* Boxed page tag ("UPLOAD", "PROJECTS") */
+  .page-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    border: 1px solid var(--color-maroon-line);
+    background: var(--color-maroon-2);
+    border-radius: 0.375rem;
+    padding: 0.3rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-violet);
+  }
+  /* Small mono number chip ("01") */
+  .num-chip {
+    display: inline-grid;
+    place-items: center;
+    min-width: 1.75rem;
+    border-radius: 0.375rem;
+    background: var(--color-maroon-2);
+    padding: 0.15rem 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    color: var(--color-violet);
   }
   .skeleton {
     background: linear-gradient(90deg, var(--color-ink-2) 0%, var(--color-ink-3) 50%, var(--color-ink-2) 100%);

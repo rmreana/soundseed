@@ -67,9 +67,9 @@ function Workspace({ id }: { id: string }) {
 
   return (
     <div className="animate-fade-up">
-      <Link href="/campaigns" className="mb-6 inline-flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg">
-        <ArrowLeft className="h-4 w-4" aria-hidden />
-        Campaigns
+      <Link href="/campaigns" className="mb-6 inline-flex items-center gap-1.5 text-sm text-fg hover:text-violet">
+        <ArrowLeft className="h-4 w-4 text-violet" aria-hidden />
+        Back to Projects
       </Link>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div className="min-w-0">
@@ -86,14 +86,14 @@ function Workspace({ id }: { id: string }) {
               <Badge title="Nothing from this campaign is sent to external providers">Local only</Badge>
             )}
           </div>
-          <h1 className="text-4xl font-bold break-words sm:text-5xl">{c.song_title}</h1>
-          <p className="mt-1 text-lg text-fg-muted">{c.artist_name}</p>
+          <h1 className="text-4xl font-bold break-words sm:text-6xl">{c.song_title}</h1>
+          <p className="serif-accent mt-1 text-2xl sm:text-3xl">{c.artist_name}</p>
         </div>
       </div>
       {c.status_message ? (
         <p
           className={
-            "mt-4 rounded-xl border px-4 py-3 text-sm " +
+            "mt-4 rounded-lg border px-4 py-3 text-sm " +
             (c.status === "FAILED" ? "border-danger/30 bg-danger-soft" : "border-warning/30 bg-warning/10")
           }
         >
@@ -117,10 +117,10 @@ function Workspace({ id }: { id: string }) {
               icon: <Activity className="h-4 w-4" aria-hidden />,
               badge: busy ? <span className="h-1.5 w-1.5 animate-pulse-soft rounded-full bg-violet" aria-label="in progress" /> : undefined,
             },
-            { key: "music", label: "Music intelligence", icon: <AudioWaveform className="h-4 w-4" aria-hidden /> },
+            { key: "music", label: "Track analysis", icon: <AudioWaveform className="h-4 w-4" aria-hidden /> },
             {
               key: "strategy",
-              label: "Creative strategy",
+              label: "Strategy suggestions",
               icon: <Lightbulb className="h-4 w-4" aria-hidden />,
               badge: data.concepts?.concepts.length ? (
                 <span className="text-xs text-fg-subtle">{data.concepts.concepts.length}</span>
@@ -134,7 +134,7 @@ function Workspace({ id }: { id: string }) {
             },
             {
               key: "studio",
-              label: "Video studio",
+              label: "Short-form videos",
               icon: <Clapperboard className="h-4 w-4" aria-hidden />,
               badge: readyVideos ? <span className="text-xs text-fg-subtle">{readyVideos}</span> : undefined,
             },

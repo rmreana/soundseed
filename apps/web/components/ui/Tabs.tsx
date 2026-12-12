@@ -43,7 +43,7 @@ export function Tabs<K extends string>({
     <div
       role="tablist"
       aria-label={label}
-      className="-mx-4 flex gap-1 overflow-x-auto border-b border-line px-4 sm:mx-0 sm:px-0"
+      className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
     >
       {items.map((it, i) => {
         const selected = it.key === value;
@@ -62,20 +62,17 @@ export function Tabs<K extends string>({
             onClick={() => onChange(it.key)}
             onKeyDown={(e) => onKey(e, i)}
             className={cn(
-              "relative flex shrink-0 items-center gap-2 px-3.5 py-3 text-sm font-medium transition-colors",
-              selected ? "text-fg" : "text-fg-subtle hover:text-fg-muted",
+              "flex shrink-0 grow basis-auto items-center gap-2.5 rounded-lg border px-3.5 py-3 text-left text-sm whitespace-nowrap transition-colors",
+              selected
+                ? "border-maroon-line bg-maroon-2 font-semibold text-violet"
+                : "border-line bg-ink-1 text-fg hover:border-line-strong",
             )}
           >
-            {it.icon}
-            {it.label}
-            {it.badge}
-            <span
-              aria-hidden
-              className={cn(
-                "absolute inset-x-2 -bottom-px h-0.5 rounded-full transition-colors",
-                selected ? "bg-accent" : "bg-transparent",
-              )}
-            />
+            <span aria-hidden className="font-mono text-[0.6875rem] text-violet">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span>{it.label}</span>
+            {it.badge ? <span className="ml-auto flex items-center">{it.badge}</span> : null}
           </button>
         );
       })}

@@ -5,7 +5,7 @@ import type { Tone } from "@/lib/status";
 const tones: Record<Tone | "accent" | "violet", string> = {
   neutral: "bg-ink-3 text-fg-muted border-line",
   active: "bg-violet-soft text-violet border-violet/30",
-  success: "bg-success/10 text-success border-success/30",
+  success: "bg-maroon-2 text-violet border-maroon-line",
   warning: "bg-warning/10 text-warning border-warning/30",
   danger: "bg-danger-soft text-danger border-danger/30",
   accent: "bg-accent-soft text-accent border-accent/30",
@@ -29,7 +29,7 @@ export function Badge({
     <span
       title={title}
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-medium whitespace-nowrap",
+        "inline-flex items-center gap-1.5 rounded-md border px-2 py-0.5 font-mono text-[0.6875rem] tracking-wide whitespace-nowrap",
         tones[tone],
         className,
       )}

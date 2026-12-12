@@ -20,7 +20,7 @@ export function SectionTitle({
     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="max-w-2xl">
         {eyebrow ? (
-          <p className="mb-1.5 text-xs font-semibold tracking-[0.18em] text-fg-subtle uppercase">{eyebrow}</p>
+          <p className="eyebrow mb-2">{eyebrow}</p>
         ) : null}
         <h2 className="text-2xl font-semibold sm:text-3xl">{title}</h2>
         {description ? <p className="mt-2 text-sm text-fg-muted">{description}</p> : null}

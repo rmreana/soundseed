@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type DragEvent, type FormEvent } from "react";
-import { ArrowLeft, CheckCircle2, FileAudio, ImagePlus, Info, Loader2, Music, X } from "lucide-react";
+import { ArrowLeft, CheckCircle2, FileAudio, ImagePlus, Info, Loader2, Upload, X } from "lucide-react";
 import { api, ApiError } from "@/lib/api";
 import { useCapabilities, hasLiveProvider } from "@/components/CapabilitiesProvider";
 import { Button, buttonClasses } from "@/components/ui/Button";
@@ -240,198 +240,237 @@ export default function NewCampaignPage() {
   }, [phase]);
 
   return (
-    <div className="animate-fade-up mx-auto max-w-4xl">
-      <Link href="/campaigns" className="mb-6 inline-flex items-center gap-1.5 text-sm text-fg-subtle hover:text-fg">
-        <ArrowLeft className="h-4 w-4" aria-hidden />
-        Campaigns
+    <div className="animate-fade-up">
+      <Link href="/campaigns" className="mb-6 inline-flex items-center gap-1.5 text-sm text-fg hover:text-violet">
+        <ArrowLeft className="h-4 w-4 text-violet" aria-hidden />
+        Back to Projects
       </Link>
-      <h1 className="text-4xl font-bold sm:text-5xl">New campaign</h1>
-      <p className="mt-3 max-w-2xl text-fg-muted">
-        Start with the song. Everything else helps shape the concepts — and can be left blank.
+      <div>
+        <p className="page-tag">Upload</p>
+      </div>
+      <h1 className="mt-6 text-5xl leading-[1.05] font-bold sm:text-7xl">
+        Start with <span className="serif-accent">one song.</span>
+      </h1>
+      <p className="mt-4 max-w-2xl text-fg-muted">
+        Soundseed finds the track&apos;s strongest moments and builds a campaign around them. Everything except the
+        song can be left blank.
       </p>
 
       <form onSubmit={onSubmit} noValidate className="mt-10 space-y-8">
-        {/* Track */}
-        <Card className="p-6 sm:p-8">
-          <h2 className="text-xl font-semibold">The song</h2>
-          <p className="mt-1 text-sm text-fg-muted">
-            MP3, WAV or M4A · up to {maxMb} MB
-            {maxDuration ? ` · up to ${formatTime(maxDuration)}` : ""}. The file is checked by content on upload.
-          </p>
-          <div className="mt-5">
-            {!track ? (
-              <div
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setDragging(true);
-                }}
-                onDragLeave={() => setDragging(false)}
-                onDrop={onDrop}
-                className={cn(
-                  "flex flex-col items-center justify-center rounded-2xl border-2 border-dashed px-6 py-14 text-center transition-colors",
-                  dragging ? "border-accent bg-accent-soft" : "border-line-strong bg-ink-0/40",
-                  errors.track && "border-danger",
-                )}
-              >
-                <div className="mb-4 grid h-14 w-14 place-items-center rounded-2xl bg-ink-3 text-accent">
-                  <Music className="h-6 w-6" aria-hidden />
-                </div>
-                <p className="font-medium">Drag your track here</p>
-                <p className="mt-1 text-sm text-fg-subtle">or</p>
-                <Button
-                  className="mt-3"
-                  variant="outline"
-                  onClick={() => fileInput.current?.click()}
-                  data-invalid={errors.track ? "true" : undefined}
-                  aria-describedby={errors.track ? "track-error" : undefined}
-                >
-                  Choose audio file
-                </Button>
-              </div>
-            ) : (
-              <div className="flex flex-col gap-4 rounded-2xl border border-line bg-ink-2 p-4 sm:flex-row sm:items-center">
-                <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-ink">
-                    <FileAudio className="h-5 w-5" aria-hidden />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate font-medium">{track.name}</p>
-                    <p className="text-xs text-fg-subtle">
-                      {formatBytes(track.size)}
-                      {trackDuration != null ? ` · ${formatTime(trackDuration)}` : ""}
-                    </p>
-                  </div>
-                </div>
-                {trackUrl ? (
-                  <audio
-                    controls
-                    src={trackUrl}
-                    preload="metadata"
-                    aria-label="Local preview of the selected track"
-                    onLoadedMetadata={(e) => {
-                      const d = e.currentTarget.duration;
-                      if (Number.isFinite(d)) setTrackDuration(d);
-                    }}
-                    className="h-10 w-full sm:w-72"
-                  />
-                ) : null}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Remove selected track"
-                  disabled={busy}
-                  onClick={() => {
-                    setTrack(null);
-                    setTrackUrl(null);
-                    setTrackDuration(null);
-                    if (fileInput.current) fileInput.current.value = "";
+        <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+          {/* Track */}
+          <Card className="p-6 sm:p-8">
+            <h2 className="text-xl font-semibold">The song</h2>
+            <p className="mt-1 text-sm text-fg-muted">
+              MP3, WAV or M4A · up to {maxMb} MB
+              {maxDuration ? ` · up to ${formatTime(maxDuration)}` : ""}. The file is checked by content on upload.
+            </p>
+            <div className="mt-5">
+              {!track ? (
+                <div
+                  onDragOver={(e) => {
+                    e.preventDefault();
+                    setDragging(true);
                   }}
+                  onDragLeave={() => setDragging(false)}
+                  onDrop={onDrop}
+                  className={cn(
+                    "flex flex-col items-center justify-center rounded-xl border border-dashed px-6 py-14 text-center transition-colors",
+                    dragging ? "border-accent bg-accent-soft" : "border-maroon-line bg-maroon",
+                    errors.track && "border-danger",
+                  )}
                 >
-                  <X className="h-4 w-4" aria-hidden />
-                </Button>
-              </div>
-            )}
-            <input
-              ref={fileInput}
-              type="file"
-              accept={[...AUDIO_EXTENSIONS, "audio/mpeg", "audio/wav", "audio/mp4", "audio/x-m4a"].join(",")}
-              className="sr-only"
-              tabIndex={-1}
-              aria-hidden
-              onChange={(e) => pickTrack(e.target.files?.[0])}
-            />
-            {errors.track || durationError ? (
-              <p id="track-error" className="mt-2 text-sm text-danger" role="alert">
-                {errors.track ?? durationError}
-              </p>
-            ) : null}
-          </div>
-
-          <div className="mt-6 grid gap-5 sm:grid-cols-2">
-            <Field label="Song title" error={errors.song_title}>
-              {({ id, describedBy, invalid }) => (
-                <input
-                  id={id}
-                  className="field"
-                  value={values.song_title}
-                  maxLength={LIMITS.SHORT_TEXT}
-                  onChange={(e) => set("song_title", e.target.value)}
-                  aria-invalid={invalid}
-                  aria-describedby={describedBy}
-                  required
-                  autoComplete="off"
-                />
+                  <div className="mb-4 grid h-14 w-14 place-items-center rounded-xl border border-maroon-line bg-maroon-2 text-violet">
+                    <Upload className="h-6 w-6" aria-hidden />
+                  </div>
+                  <p className="text-xl font-semibold tracking-tight">Drag your track here</p>
+                  <p className="mt-1 text-sm text-fg-muted">or</p>
+                  <Button
+                    className="mt-3"
+                    variant="primary"
+                    onClick={() => fileInput.current?.click()}
+                    data-invalid={errors.track ? "true" : undefined}
+                    aria-describedby={errors.track ? "track-error" : undefined}
+                  >
+                    <Upload className="h-4 w-4" aria-hidden />
+                    Choose audio file
+                  </Button>
+                  <div className="mt-4 flex gap-2" aria-hidden>
+                    {["WAV", "MP3", "M4A"].map((f) => (
+                      <span key={f} className="rounded-md border border-line bg-ink-2 px-2 py-0.5 font-mono text-[0.6875rem] text-fg-muted">
+                        {f}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-4 rounded-2xl border border-line bg-ink-2 p-4 sm:flex-row sm:items-center">
+                  <div className="flex min-w-0 flex-1 items-center gap-3">
+                    <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent text-accent-ink">
+                      <FileAudio className="h-5 w-5" aria-hidden />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="truncate font-medium">{track.name}</p>
+                      <p className="text-xs text-fg-subtle">
+                        {formatBytes(track.size)}
+                        {trackDuration != null ? ` · ${formatTime(trackDuration)}` : ""}
+                      </p>
+                    </div>
+                  </div>
+                  {trackUrl ? (
+                    <audio
+                      controls
+                      src={trackUrl}
+                      preload="metadata"
+                      aria-label="Local preview of the selected track"
+                      onLoadedMetadata={(e) => {
+                        const d = e.currentTarget.duration;
+                        if (Number.isFinite(d)) setTrackDuration(d);
+                      }}
+                      className="h-10 w-full sm:w-72"
+                    />
+                  ) : null}
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Remove selected track"
+                    disabled={busy}
+                    onClick={() => {
+                      setTrack(null);
+                      setTrackUrl(null);
+                      setTrackDuration(null);
+                      if (fileInput.current) fileInput.current.value = "";
+                    }}
+                  >
+                    <X className="h-4 w-4" aria-hidden />
+                  </Button>
+                </div>
               )}
-            </Field>
-            <Field label="Artist" error={errors.artist_name}>
-              {({ id, describedBy, invalid }) => (
-                <input
-                  id={id}
-                  className="field"
-                  value={values.artist_name}
-                  maxLength={LIMITS.SHORT_TEXT}
-                  onChange={(e) => set("artist_name", e.target.value)}
-                  aria-invalid={invalid}
-                  aria-describedby={describedBy}
-                  required
-                  autoComplete="off"
-                />
-              )}
-            </Field>
-            <Field label="Genre" optional error={errors.genre}>
-              {({ id, describedBy, invalid }) => (
-                <input
-                  id={id}
-                  className="field"
-                  placeholder="e.g. alt-pop, drill, afrobeats"
-                  value={values.genre}
-                  maxLength={LIMITS.SHORT_TEXT}
-                  onChange={(e) => set("genre", e.target.value)}
-                  aria-invalid={invalid}
-                  aria-describedby={describedBy}
-                  autoComplete="off"
-                />
-              )}
-            </Field>
-            <Field label="Language" optional error={errors.language} hint={languageHint(values.language)}>
-              {({ id, describedBy, invalid }) => (
-                <select
-                  id={id}
-                  className="field"
-                  value={values.language}
-                  onChange={(e) => set("language", e.target.value)}
-                  aria-invalid={invalid}
-                  aria-describedby={describedBy}
-                >
-                  {LANGUAGES.map(([code, name]) => (
-                    <option key={code} value={code}>
-                      {name}
-                    </option>
-                  ))}
-                </select>
-              )}
-            </Field>
-          </div>
-          <Field
-            className="mt-5"
-            label="Lyrics"
-            optional
-            hint="Used to find themes and on-screen phrases. Never sent anywhere without your consent below."
-            error={errors.lyrics}
-            counter={{ value: values.lyrics.length, max: LIMITS.MAX_LYRICS_CHARS }}
-          >
-            {({ id, describedBy, invalid }) => (
-              <textarea
-                id={id}
-                className="field min-h-32 font-mono text-sm"
-                value={values.lyrics}
-                onChange={(e) => set("lyrics", e.target.value)}
-                aria-invalid={invalid}
-                aria-describedby={describedBy}
+              <input
+                ref={fileInput}
+                type="file"
+                accept={[...AUDIO_EXTENSIONS, "audio/mpeg", "audio/wav", "audio/mp4", "audio/x-m4a"].join(",")}
+                className="sr-only"
+                tabIndex={-1}
+                aria-hidden
+                onChange={(e) => pickTrack(e.target.files?.[0])}
               />
-            )}
-          </Field>
-        </Card>
+              {errors.track || durationError ? (
+                <p id="track-error" className="mt-2 text-sm text-danger" role="alert">
+                  {errors.track ?? durationError}
+                </p>
+              ) : null}
+            </div>
+
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <Field label="Song title" error={errors.song_title}>
+                {({ id, describedBy, invalid }) => (
+                  <input
+                    id={id}
+                    className="field"
+                    value={values.song_title}
+                    maxLength={LIMITS.SHORT_TEXT}
+                    onChange={(e) => set("song_title", e.target.value)}
+                    aria-invalid={invalid}
+                    aria-describedby={describedBy}
+                    required
+                    autoComplete="off"
+                  />
+                )}
+              </Field>
+              <Field label="Artist" error={errors.artist_name}>
+                {({ id, describedBy, invalid }) => (
+                  <input
+                    id={id}
+                    className="field"
+                    value={values.artist_name}
+                    maxLength={LIMITS.SHORT_TEXT}
+                    onChange={(e) => set("artist_name", e.target.value)}
+                    aria-invalid={invalid}
+                    aria-describedby={describedBy}
+                    required
+                    autoComplete="off"
+                  />
+                )}
+              </Field>
+              <Field label="Genre" optional error={errors.genre}>
+                {({ id, describedBy, invalid }) => (
+                  <input
+                    id={id}
+                    className="field"
+                    placeholder="e.g. alt-pop, drill, afrobeats"
+                    value={values.genre}
+                    maxLength={LIMITS.SHORT_TEXT}
+                    onChange={(e) => set("genre", e.target.value)}
+                    aria-invalid={invalid}
+                    aria-describedby={describedBy}
+                    autoComplete="off"
+                  />
+                )}
+              </Field>
+              <Field label="Language" optional error={errors.language} hint={languageHint(values.language)}>
+                {({ id, describedBy, invalid }) => (
+                  <select
+                    id={id}
+                    className="field"
+                    value={values.language}
+                    onChange={(e) => set("language", e.target.value)}
+                    aria-invalid={invalid}
+                    aria-describedby={describedBy}
+                  >
+                    {LANGUAGES.map(([code, name]) => (
+                      <option key={code} value={code}>
+                        {name}
+                      </option>
+                    ))}
+                  </select>
+                )}
+              </Field>
+            </div>
+            <Field
+              className="mt-5"
+              label="Lyrics"
+              optional
+              hint="Used to find themes and on-screen phrases. Never sent anywhere without your consent below."
+              error={errors.lyrics}
+              counter={{ value: values.lyrics.length, max: LIMITS.MAX_LYRICS_CHARS }}
+            >
+              {({ id, describedBy, invalid }) => (
+                <textarea
+                  id={id}
+                  className="field min-h-32 font-mono text-sm"
+                  value={values.lyrics}
+                  onChange={(e) => set("lyrics", e.target.value)}
+                  aria-invalid={invalid}
+                  aria-describedby={describedBy}
+                />
+              )}
+            </Field>
+          </Card>
+          <aside className="rounded-[var(--radius-card)] border border-line bg-ink-1 p-6 lg:self-start">
+            <p className="eyebrow">Workflow</p>
+            <h2 className="mt-2 text-2xl font-semibold">What happens next</h2>
+            <ol className="mt-4 space-y-2.5">
+              {[
+                ["Track analysis", "Tempo, energy, sections, vocals and mood; ranked excerpts."],
+                ["Strategy suggestions", "Audience hypotheses and creative concepts with hooks and captions."],
+                ["Short-form videos", "9:16 videos rendered with the song synced in, ready to download."],
+              ].map(([t, d], k) => (
+                <li key={t} className="rounded-lg border border-line px-3.5 py-3">
+                  <p className="flex items-baseline gap-2.5">
+                    <span className="font-mono text-[0.6875rem] text-violet">0{k + 1}</span>
+                    <span className="font-semibold">{t}</span>
+                  </p>
+                  <p className="mt-1 pl-7 text-sm text-fg-muted">{d}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-4 rounded-lg border border-line px-3.5 py-3 text-sm text-fg-muted">
+              <span className="eyebrow mr-2">Upload tip</span>
+              Use the version you intend to promote so edits sync with the released track.
+            </p>
+          </aside>
+        </div>
 
         {/* Campaign */}
         <Card className="p-6 sm:p-8">

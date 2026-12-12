@@ -1,15 +1,16 @@
 export function Logo({ className }: { className?: string }) {
   return (
     <span className={className}>
-      <span className="flex items-center gap-2">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden>
-          <rect width="26" height="26" rx="8" fill="#d4ff3a" />
-          <rect x="6" y="11" width="2.4" height="8" rx="1.2" fill="#0b0f00" />
-          <rect x="10.2" y="7" width="2.4" height="12" rx="1.2" fill="#0b0f00" />
-          <rect x="14.4" y="9.5" width="2.4" height="9.5" rx="1.2" fill="#0b0f00" />
-          <rect x="18.6" y="13" width="2.4" height="6" rx="1.2" fill="#0b0f00" />
+      <span className="flex items-center gap-2.5">
+        <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden>
+          <rect width="30" height="30" rx="8" fill="#44202f" />
+          <rect x="7.5" y="12" width="1.8" height="6" rx="0.9" fill="#f472b6" />
+          <rect x="11.1" y="8.5" width="1.8" height="13" rx="0.9" fill="#f472b6" />
+          <rect x="14.7" y="10.5" width="1.8" height="9" rx="0.9" fill="#ff1a8c" />
+          <rect x="18.3" y="7" width="1.8" height="16" rx="0.9" fill="#f472b6" />
+          <rect x="21.9" y="12.5" width="1.8" height="5" rx="0.9" fill="#f472b6" />
         </svg>
-        <span className="font-display text-lg font-bold tracking-tight">Soundseed</span>
+        <span className="hidden font-display text-xl font-bold tracking-tight sm:inline">Soundseed</span>
       </span>
     </span>
   );

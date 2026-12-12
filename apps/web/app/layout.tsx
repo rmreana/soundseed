@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import { connection } from "next/server";
 import "./globals.css";
 import { display, displayExt, sans, sansExt } from "./fonts";
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   referrer: "no-referrer",
 };
 
-export const viewport: Viewport = { themeColor: "#09090b", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#212121", colorScheme: "dark" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // F-025: every page is rendered per request so Next.js can put the proxy's CSP nonce on its scripts.
@@ -30,12 +31,21 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Providers>
           <Header />
           <ApiStatusBanner />
-          <main id="main" className="mx-auto w-full max-w-7xl px-4 pt-8 pb-24 sm:px-6 sm:pt-12">
+          <main id="main" className="mx-auto w-full max-w-6xl px-4 pt-10 pb-24 sm:px-6 sm:pt-16">
             {children}
           </main>
-          <footer className="border-t border-line/60 py-8 text-center text-xs text-fg-subtle">
-            Soundseed runs locally on your machine. Scores are heuristic estimates, not predictions of views or
-            engagement.
+          <footer className="border-t border-line">
+            <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-7 text-sm sm:flex-row sm:items-center sm:justify-between sm:px-8">
+              <span className="font-semibold">Soundseed</span>
+              <nav aria-label="Footer" className="flex gap-6 text-fg">
+                <Link href="/campaigns/new" className="hover:text-violet">Upload</Link>
+                <Link href="/campaigns" className="hover:text-violet">Projects</Link>
+              </nav>
+              <span className="text-xs text-fg-subtle">For artists and record labels</span>
+            </div>
+            <p className="pb-6 text-center text-xs text-fg-subtle">
+              Runs locally on your machine. Scores are heuristic estimates, not predictions of views or engagement.
+            </p>
           </footer>
         </Providers>
       </body>
