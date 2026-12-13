@@ -1,3 +1,9 @@
+# **⚠️ THIS REQUIRES A GEMINI API KEY AND A CLAUDE API KEY. YOU MUST ENTER BOTH TO RUN THE DEMO ON YOUR OWN MACHINE.**
+
+**Copy `.env.example` to `.env` and set `GEMINI_API_KEY` and `ANTHROPIC_API_KEY` before starting the app.**
+
+---
+
 # Soundseed — AI Music Promotion Engine
 
 **One song. Endless content. Smarter promotion.**
@@ -7,8 +13,8 @@ most promotable excerpts, proposes audience hypotheses and 3–5 distinct creati
 storyboards, renders 9:16 videos cut to the beat, scores them with transparent heuristics and shows
 everything in a campaign studio where each video can be edited, regenerated, previewed and downloaded.
 
-Built for the Hackstage.ai competition as a **local-first MVP**. It runs fully offline in a clearly
-labeled demo mode; live AI providers (Google Gemini, Anthropic Claude, Pexels stock) are optional.
+Built for the Hackstage.ai competition as a **local-first MVP**. It runs on your own machine and needs
+your own Google Gemini API key and Anthropic (Claude) API key, entered in `.env` before you start it.
 
 > **Local only.** The app has no authentication. It binds to `127.0.0.1` and refuses to start otherwise.
 > Do not expose it to a network. See [SECURITY.md](SECURITY.md).
@@ -27,12 +33,21 @@ upload ─> normalize audio ─> analysis (BPM, beats, energy, sections, vocals,
 ## Requirements
 macOS or Linux · Python 3.13 · Node 20+ · FFmpeg + FFprobe on `PATH` (libx264 and aac).
 
+**API keys (required):** a Google Gemini API key and an Anthropic (Claude) API key.
+
 ## Setup
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install --require-hashes --no-deps -r apps/api/requirements.lock.hashed   # pinned, hash-verified
 ( cd apps/web && npm ci )
-cp .env.example .env            # optional; the defaults run in demo mode with no keys
+cp .env.example .env            # required: then enter your API keys (below)
+```
+
+Open `.env` and replace the placeholders with your own keys before running the app:
+
+```bash
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+ANTHROPIC_API_KEY=YOUR_ANTHROPIC_API_KEY
 ```
 
 ## Run
@@ -47,7 +62,7 @@ downloadable MP4s. A step-by-step walkthrough is in [docs/DEMO.md](docs/DEMO.md)
 Always start the API with `scripts/dev-api.sh` (or `python -m app`), never with bare `uvicorn`.
 
 ## What is real and what is demo
-| Part | Default (no keys) | Optional live provider |
+| Part | Runs locally | Uses your API keys |
 |---|---|---|
 | Audio analysis and excerpt selection | Real, local (librosa) | — |
 | Audiences and concepts | Deterministic templates, labeled `DEMO_TEMPLATE` | Google Gemini or Anthropic Claude |
@@ -58,8 +73,8 @@ Always start the API with `scripts/dev-api.sh` (or `python -m app`), never with 
 Scores are heuristic estimates, never predictions of views or virality. Audience segments are hypotheses,
 not analytics. Content formats are a curated library, not live trend data.
 
-## Enabling live providers
-Put your own keys in `.env` (git-ignored, read server-side only; placeholder values such as `YOUR_*` are
+## Entering your API keys
+Put both keys in `.env` (git-ignored, read server-side only; placeholder values such as `YOUR_*` are
 treated as "not configured"), then restart the API.
 
 | Goal | Settings |
