@@ -1,15 +1,21 @@
 "use client";
 import { useState } from "react";
 import { Tabs, TabPanel } from "@/components/ui/Tabs";
-import { BlueprintPanel, ExtraGreatFeaturesModulePanel } from "@/components/extragreatfeatures/ExtraGreatFeaturesPanels";
+import {
+  BlueprintPanel,
+  ExtraGreatFeaturesModulePanel,
+  type SuiteResults,
+} from "@/components/extragreatfeatures/ExtraGreatFeaturesPanels";
 import { EXTRAGREATFEATURES_MODULES, type ExtraGreatFeaturesKey } from "@/components/extragreatfeatures/modules";
 
 type TabKey = ExtraGreatFeaturesKey | "blueprint";
 const ID_BASE = "suite";
 
-/** Suite: interface previews of planned modules. Frontend only — no API calls, storage or processing. */
+/** Suite: six modules plus a blueprint. Each action button makes one text request to the suite endpoint. */
 export default function ExtraGreatFeaturesSuitePage() {
   const [tab, setTab] = useState<TabKey>("reference");
+  // Latest result per module, kept for this visit only; the blueprint combines them.
+  const [results, setResults] = useState<SuiteResults>({});
   return (
     <div className="animate-fade-up">
       <div>
@@ -35,11 +41,11 @@ export default function ExtraGreatFeaturesSuitePage() {
         />
         {EXTRAGREATFEATURES_MODULES.map((m) => (
           <TabPanel key={m.key} idBase={ID_BASE} tabKey={m.key} active={tab === m.key}>
-            <ExtraGreatFeaturesModulePanel module={m} />
+            <ExtraGreatFeaturesModulePanel module={m} onResult={(text) => setResults((r) => ({ ...r, [m.key]: text }))} />
           </TabPanel>
         ))}
         <TabPanel idBase={ID_BASE} tabKey="blueprint" active={tab === "blueprint"}>
-          <BlueprintPanel />
+          <BlueprintPanel results={results} />
         </TabPanel>
       </div>
     </div>

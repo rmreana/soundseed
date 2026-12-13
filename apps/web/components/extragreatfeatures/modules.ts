@@ -1,6 +1,6 @@
 /**
  * EXTRAGREATFEATURES module definitions — pure data describing the six planned modules.
- * No behaviour lives here; `ExtraGreatFeaturesModulePanel` renders these as an inactive interface preview.
+ * No behaviour lives here; `ExtraGreatFeaturesModulePanel` renders them and runs their actions.
  */
 import {
   AudioWaveform,

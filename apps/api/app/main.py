@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api import campaigns, creative, jobs, system
+from app.api import campaigns, creative, jobs, suite, system
 from app.api.errors import install_error_handlers
 from app.config import (
     APP_VERSION,
@@ -89,7 +89,7 @@ def create_app(settings: Settings | None = None, engines: Engines | None = None)
     )
     app.state.rt = rt
     install_error_handlers(app)
-    for module in (system, campaigns, creative, jobs):
+    for module in (system, campaigns, creative, jobs, suite):
         app.include_router(module.router, prefix=API_PREFIX)
 
     # add_middleware wraps: the LAST added is the OUTERMOST (F-012 order: Edge -> CORS -> MutationGuard)

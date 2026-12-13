@@ -292,6 +292,14 @@ export const api = {
   listVideos: (id: string, signal?: AbortSignal) => request<VideoList>(`/campaigns/${p(id)}/videos`, { signal }),
   getVideo: (videoId: string) => request<VideoOut>(`/videos/${p(videoId)}`),
 
+  /** One suite action = one small Gemini text call on the server. */
+  suiteRun: (body: { module: string; action: string; fields: Record<string, string> }) =>
+    request<{ text: string; provider: string; model: string }>("/suite/run", {
+      method: "POST",
+      body,
+      timeoutMs: 60_000,
+    }),
+
   runPipeline: (id: string, body: RunPipelineIn = {}) =>
     request<JobOut>(`/campaigns/${p(id)}/run`, { method: "POST", body }),
   listJobs: (id: string, opts: { active?: boolean; signal?: AbortSignal } = {}) =>

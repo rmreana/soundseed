@@ -14,7 +14,7 @@ const NAV = [
     label: "Projects",
     match: (p: string) => p === "/campaigns" || (p.startsWith("/campaigns/") && p !== "/campaigns/new"),
   },
-  // Suite: interface previews of planned modules (frontend only).
+  // Suite: creation modules; each action is one text request to the API.
   { href: "/suite", label: "Suite", match: (p: string) => p === "/suite" },
   { href: "/roadmap", label: "Roadmap", match: (p: string) => p === "/roadmap" },
 ];
