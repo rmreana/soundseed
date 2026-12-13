@@ -14,6 +14,8 @@ const NAV = [
     label: "Projects",
     match: (p: string) => p === "/campaigns" || (p.startsWith("/campaigns/") && p !== "/campaigns/new"),
   },
+  // Suite: interface previews of planned modules (frontend only).
+  { href: "/suite", label: "Suite", match: (p: string) => p === "/suite" },
 ];
 
 export function Header() {
