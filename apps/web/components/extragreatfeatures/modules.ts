@@ -45,7 +45,7 @@ export const EXTRAGREATFEATURES_MODULES: ExtraGreatFeaturesModule[] = [
     icon: ScanEye,
     purpose: "Reference video analysis and reverse engineering of what makes a clip work.",
     workspace: [
-      { t: "placeholder", icon: Upload, title: "Reference video", hint: "Upload area — not connected yet" },
+      { t: "placeholder", icon: Upload, title: "Reference video", hint: "Drop a video here · MP4 or MOV" },
       { t: "text", label: "Reference URL", placeholder: "https://…" },
       { t: "placeholder", icon: Film, title: "Video preview", hint: "No reference loaded", shape: "video" },
     ],
@@ -127,7 +127,7 @@ export const EXTRAGREATFEATURES_MODULES: ExtraGreatFeaturesModule[] = [
     icon: AudioWaveform,
     purpose: "Music intelligence and rhythmic synchronization.",
     workspace: [
-      { t: "placeholder", icon: Upload, title: "Audio file", hint: "Upload area — not connected yet" },
+      { t: "placeholder", icon: Upload, title: "Audio file", hint: "Drop a track here · MP3, WAV or M4A" },
       { t: "text", label: "Song URL", placeholder: "https://…" },
       { t: "placeholder", icon: AudioWaveform, title: "Waveform", hint: "No audio loaded", shape: "wave" },
       { t: "readouts", items: ["BPM", "Key"] },
@@ -230,7 +230,7 @@ export const EXTRAGREATFEATURES_MODULES: ExtraGreatFeaturesModule[] = [
     purpose: "Typography, graphic overlays and on-screen branding.",
     workspace: [
       { t: "placeholder", icon: Type, title: "Overlay preview", hint: "No overlay yet", shape: "video" },
-      { t: "placeholder", icon: Link2, title: "Graphic / logo", hint: "Upload area — not connected yet" },
+      { t: "placeholder", icon: Link2, title: "Graphic / logo", hint: "Drop an image here · PNG or SVG" },
     ],
     sections: [
       {

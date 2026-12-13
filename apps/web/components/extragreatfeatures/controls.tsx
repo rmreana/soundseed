@@ -11,8 +11,6 @@ import { ChevronDown, type LucideIcon } from "lucide-react";
 import { buttonClasses, type ButtonVariant } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
-export const PREVIEW_TIP = "Interface preview. Functionality not yet implemented.";
-
 export type Control =
   | { t: "text"; label: string; placeholder?: string; multiline?: boolean }
   | { t: "number"; label: string; placeholder?: string; unit?: string }
@@ -31,7 +29,7 @@ export interface ExtraGreatFeaturesSection {
   controls: Control[];
 }
 
-/** An intentionally inactive action button: focusable and labelled, but with no handler at all. */
+/** Action button. Presentation only for now: it has no handler until the module is wired up. */
 export function ExtraGreatFeaturesAction({
   children,
   variant = "outline",
@@ -42,17 +40,10 @@ export function ExtraGreatFeaturesAction({
   icon?: LucideIcon;
 }) {
   return (
-    <span title={PREVIEW_TIP} className="inline-flex cursor-not-allowed">
-      <button
-        type="button"
-        aria-disabled="true"
-        className={buttonClasses(variant, "md", "pointer-events-none opacity-50 shadow-none")}
-      >
-        {Icon ? <Icon className="h-4 w-4" aria-hidden /> : null}
-        {children}
-        <span className="sr-only"> — {PREVIEW_TIP}</span>
-      </button>
-    </span>
+    <button type="button" className={buttonClasses(variant, "md")}>
+      {Icon ? <Icon className="h-4 w-4" aria-hidden /> : null}
+      {children}
+    </button>
   );
 }
 
@@ -64,7 +55,6 @@ export function ActionBar({ actions, primary }: { actions: string[]; primary?: s
           {a}
         </ExtraGreatFeaturesAction>
       ))}
-      <span className="ml-auto hidden text-xs text-fg-subtle sm:block">Interface preview — actions are inactive</span>
     </div>
   );
 }

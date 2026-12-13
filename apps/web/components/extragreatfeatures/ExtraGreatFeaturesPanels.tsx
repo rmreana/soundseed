@@ -98,7 +98,7 @@ export function BlueprintPanel() {
                 {title}
               </h3>
               <p className="mt-3 rounded-lg border border-dashed border-line px-3 py-5 text-center text-xs text-fg-subtle">
-                Empty — comes from {from}
+                Add it in {from}
               </p>
             </section>
           ))}

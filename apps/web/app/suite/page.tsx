@@ -19,7 +19,7 @@ export default function ExtraGreatFeaturesSuitePage() {
         Creation <span className="serif-accent">suite.</span>
       </h1>
       <p className="mt-4 max-w-2xl text-fg-muted">
-        Interface preview of planned modules. Controls are not connected and nothing is saved.
+        Reference, script, audio, sequence, effects and overlays — everything one video needs, in one place.
       </p>
 
       <div className="mt-10">

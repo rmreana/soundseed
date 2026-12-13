@@ -16,6 +16,7 @@ const NAV = [
   },
   // Suite: interface previews of planned modules (frontend only).
   { href: "/suite", label: "Suite", match: (p: string) => p === "/suite" },
+  { href: "/roadmap", label: "Roadmap", match: (p: string) => p === "/roadmap" },
 ];
 
 export function Header() {
@@ -42,6 +43,13 @@ export function Header() {
           })}
         </nav>
         <div className="flex items-center gap-4">
+          <Link
+            href="/login"
+            aria-current={pathname === "/login" || pathname === "/signup" ? "page" : undefined}
+            className="rounded-lg px-2.5 py-2 text-[0.95rem] whitespace-nowrap text-fg-muted transition-colors hover:text-violet"
+          >
+            Log in
+          </Link>
           <ModeBadge />
           <span aria-hidden className="hidden h-6 w-px bg-line-strong md:block" />
           <Link href="/" className="flex items-center rounded-lg" aria-label="Soundseed home">
