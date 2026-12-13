@@ -299,7 +299,15 @@ def fold(text: str) -> str:
 
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
-_NEGATIONS = {"not", "no", "without", "never", "nu", "fara", "nici", "avoid"}
+_NEGATIONS = {"not", "no", "without", "never", "nu", "fara", "nici", "avoid", "dont", "don", "doesnt", "doesn",
+              "nothing", "none"}
+# A negation covers at most this many following words ("not too dark", "fără prea mult roșu", "without any
+# dark colours"); its scope also ends at a clause boundary: punctuation or a contrastive/affirming word.
+NEGATION_WINDOW = 3
+_CLAUSE_WORDS = {"but", "instead", "rather", "however", "though", "although", "only", "just", "with",
+                 "dar", "ci", "insa", "totusi", "doar", "numai", "cu", "iar"}
+# words, or one clause-boundary punctuation mark (folded text: diacritics already removed)
+_CUE_TOKEN_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)?|[.,;:!?()\[\]/|\n\u2013\u2014]")
 
 # colour words (diacritic-free, English + Romanian incl. common inflections) -> hue in OKLCH degrees
 HUE_WORDS: dict[str, float] = {}
@@ -403,8 +411,10 @@ def _mood_hits(token: str) -> tuple[str, ...]:
 
 def parse_user_cue(*texts: str | None) -> UserCue | None:
     """Mood, genre and colour words the user actually wrote (creative preferences, audience notes).
-    Returns None when nothing usable was stated. Words directly after a negation ("not dark", "fără roșu")
-    are ignored. The text is data: it only selects entries from the fixed tables above."""
+    Returns None when nothing usable was stated. Words negated by a preceding "not/no/without/nu/fără/..."
+    within `NEGATION_WINDOW` words of the same clause are ignored ("not too dark", "fără prea mult roșu"); a
+    comma, full stop or "but/dar/ci/doar/cu/..." ends the negation. The text is data: it only selects entries
+    from the fixed tables above."""
     words: list[str] = []
     moods: list[str] = []
     genres: list[tuple[float, float]] = []
@@ -418,13 +428,18 @@ def parse_user_cue(*texts: str | None) -> UserCue | None:
         # keep the original spelling for quoting: map folded token spans back onto the cleaned text
         if len(folded) != len(raw):
             raw = folded
-        prev = ""
-        for m in re.finditer(r"[a-z0-9]+(?:-[a-z0-9]+)?", folded):
+        scope = 0  # words still covered by the last negation
+        for m in _CUE_TOKEN_RE.finditer(folded):
             tok = m.group(0)
+            if not tok[0].isalnum() or tok in _CLAUSE_WORDS:
+                scope = 0  # clause boundary
+                continue
+            if tok in _NEGATIONS:
+                scope = NEGATION_WINDOW
+                continue
             original = raw[m.start():m.end()]
-            negated = prev in _NEGATIONS
-            prev = tok
-            if negated:
+            if scope:
+                scope -= 1
                 continue
             hit = False
             if tok in HUE_WORDS:

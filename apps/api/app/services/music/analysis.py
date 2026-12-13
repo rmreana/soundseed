@@ -551,6 +551,11 @@ def extract(y: np.ndarray, duration_s: float, progress) -> Features:
     progress(0.6, "Describing mood")
     moods(y, rms, chroma_mean, f)
     progress(0.65, "Estimating vocal activity")
-    vr = vocal.estimate(y, SR, len(f.energy), f.energy_hop_s)
+    # Blocked (F-042): the job's progress callback runs between blocks, so cancel/timeout/shutdown stop it there.
+    vr = vocal.estimate(y, SR, len(f.energy), f.energy_hop_s,
+                        progress=lambda x: progress(0.65 + 0.05 * x, "Estimating vocal activity"))
     f.vocal, f.vocal_share = vr.activity, vr.share
+    if duration_s > vocal.MAX_SECONDS:
+        f.warnings.append(f"Vocal activity was estimated for the first {vocal.MAX_SECONDS / 60:.0f} minutes only; "
+                          "later parts are treated as having no vocals.")
     return f

@@ -30,7 +30,7 @@ from .library import FormatEntry, load_library
 from .llm import LLMOutputError, build_request, parse_concepts
 from .palette import palette_options
 from .providers import DISPLAY, LiveLLM, select_llm
-from .traits import build_context, stable_seed
+from .traits import build_context, segment_key, stable_seed
 from .validation import check_distinct, validate_concept
 
 log = logging.getLogger("soundseed.creative")
@@ -94,9 +94,11 @@ class SoundseedCreativeEngine:
         concepts = self._try_llm(brief, analysis, segments, audiences, count, avoid_formats, spend)
         if concepts is None:
             ctx = build_context(brief, analysis)
-            attempt = json.dumps({"avoid": sorted(f"{c.id}:{c.format_id}" for c in avoid),
-                                  "segments": sorted(s.id for s in segments),
-                                  "audiences": sorted(a.id for a in audiences), "count": count})
+            # content only (format ids, segment bounds, audience labels): entity ids are random UUIDs, and
+            # seeding from them made the demo output differ between identical runs (round 9 flaky test).
+            attempt = json.dumps({"avoid": sorted(avoid_formats),
+                                  "segments": sorted(segment_key(s) for s in segments),
+                                  "audiences": sorted(a.label for a in audiences), "count": count})
             rng = random.Random(stable_seed(ctx.seed_material, "concepts", attempt))
             concepts = self._demo.generate(ctx, segments, audiences, count, avoid_formats, list(analysis.beats), rng)
         concepts = [self.validate_concept(c, segments, audiences) for c in concepts]

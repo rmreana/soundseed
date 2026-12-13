@@ -184,6 +184,34 @@ def box_pixels(backgrounds: Sequence[np.ndarray], box: tuple[int, int, int, int]
     return np.concatenate(parts)
 
 
+# Q-205: legibility is planned on FULL-RESOLUTION pixels of the caption box (`box_samples`). A box of a final
+# render holds ~1e6 pixels per sampled frame, so the planner works on a fixed-seed uniform random subsample of
+# this many pixels: the standard error of the 95th-percentile rank is then ~0.1 percentile points, and nothing
+# is averaged away (unlike a downscaled frame, where small bright detail such as halftone dots disappears).
+MAX_PLAN_PIXELS = 60_000
+
+
+def sample_pixels(crops: Sequence[np.ndarray], max_pixels: int = MAX_PLAN_PIXELS) -> np.ndarray | None:
+    """sRGB pixels (N x 3, 0..1) from full-resolution crops of exactly the text box (uint8 HxWx3); at most
+    `max_pixels`, drawn uniformly at random (fixed seed, deterministic) so no fine detail is filtered out."""
+    arrs = []
+    for crop in crops:
+        arr = np.asarray(crop)
+        if arr.ndim == 3 and arr.shape[2] >= 3 and arr.size:
+            arrs.append(arr[..., :3].reshape(-1, 3))
+    if not arrs:
+        return None
+    total = sum(len(a) for a in arrs)
+    if total <= max_pixels:
+        return np.concatenate(arrs).astype(np.float64) / 255.0
+    rng = np.random.default_rng(0)
+    parts = []
+    for a in arrs:
+        k = max(1, round(max_pixels * len(a) / total))
+        parts.append(a[rng.choice(len(a), size=min(k, len(a)), replace=False)])
+    return np.concatenate(parts).astype(np.float64) / 255.0
+
+
 def _contrast_vs(px: np.ndarray, text_rgb: tuple[int, int, int], scrim_alpha: float = 0.0) -> float:
     """Worst-case (percentile) contrast between text and pixels darkened by a black scrim of `scrim_alpha`
     (blending in sRGB space, as the compositor does)."""
@@ -254,14 +282,21 @@ def _line_metrics(font, size: int) -> tuple[int, int]:
     return ascent, descent
 
 
-def render_caption(text: str, frame_w: int, frame_h: int, dst: Path, *, anchor_y: float = 0.40,
-                   backgrounds: Sequence[np.ndarray] | None = None, allow_dark_text: bool = True) -> TextSprite | None:
-    """Big centered caption inside the safe zone. Returns None for empty text.
+@dataclass(frozen=True)
+class _CaptionLayout:
+    font: object
+    size: int
+    stroke: int
+    lines: list[str]
+    line_h: int
+    pad: int
+    left: int
+    top: int
+    width: int
+    height: int
 
-    `backgrounds`: frames (uint8 HxWx3, any size with the frame's aspect ratio) of what will be behind the
-    caption. When given, the WCAG contrast of the text against the pixels under its box is measured and raised
-    to `MIN_CONTRAST` with a soft backdrop or dark text (see `plan_legibility`). `allow_dark_text=False` when the
-    background may later be darkened (the video's closing fade to black)."""
+
+def _caption_layout(text: str, frame_w: int, frame_h: int, anchor_y: float) -> _CaptionLayout | None:
     text = clean_text(text, 120)
     if not text:
         return None
@@ -294,8 +329,41 @@ def render_caption(text: str, frame_w: int, frame_h: int, dst: Path, *, anchor_y
     canvas_h = total_h + 2 * pad
     pos_y = int(top + (bottom - top) * anchor_y - canvas_h / 2)
     pos_y = max(top, min(pos_y, bottom - canvas_h))
+    return _CaptionLayout(font, size, stroke, lines, line_h, pad, left, pos_y, canvas_w, canvas_h)
 
-    px = box_pixels(backgrounds, (left, pos_y, canvas_w, canvas_h), frame_w, frame_h) if backgrounds else None
+
+def caption_box(text: str, frame_w: int, frame_h: int, *, anchor_y: float = 0.40) -> tuple[int, int, int, int] | None:
+    """(x, y, w, h) in frame pixels of the sprite `render_caption` will produce for `text` (None for empty text),
+    so the caller can sample exactly that region of the background at full resolution (Q-205)."""
+    lay = _caption_layout(text, frame_w, frame_h, anchor_y)
+    return None if lay is None else (lay.left, lay.top, lay.width, lay.height)
+
+
+def _plan_pixels(backgrounds: Sequence[np.ndarray] | None, box_samples: Sequence[np.ndarray] | None,
+                 box: tuple[int, int, int, int], frame_w: int, frame_h: int) -> np.ndarray | None:
+    if box_samples:
+        return sample_pixels(box_samples)
+    return box_pixels(backgrounds, box, frame_w, frame_h) if backgrounds else None
+
+
+def render_caption(text: str, frame_w: int, frame_h: int, dst: Path, *, anchor_y: float = 0.40,
+                   backgrounds: Sequence[np.ndarray] | None = None, allow_dark_text: bool = True,
+                   box_samples: Sequence[np.ndarray] | None = None) -> TextSprite | None:
+    """Big centered caption inside the safe zone. Returns None for empty text.
+
+    `box_samples` (preferred, Q-205): full-resolution crops of exactly `caption_box(...)` from the frames that
+    will be behind the caption. `backgrounds`: whole frames (uint8 HxWx3, any size with the frame's aspect ratio)
+    -- a DOWNSCALED frame averages small bright detail away, so the guarantee only holds for full-resolution
+    input. With either, the WCAG contrast of the text against the pixels under its box is measured and raised
+    to `MIN_CONTRAST` with a soft backdrop or dark text (see `plan_legibility`). `allow_dark_text=False` when the
+    background may later be darkened (the video's closing fade to black)."""
+    lay = _caption_layout(text, frame_w, frame_h, anchor_y)
+    if lay is None:
+        return None
+    font, size, stroke, lines, line_h, pad = lay.font, lay.size, lay.stroke, lay.lines, lay.line_h, lay.pad
+    left, pos_y, canvas_w, canvas_h = lay.left, lay.top, lay.width, lay.height
+
+    px = _plan_pixels(backgrounds, box_samples, (left, pos_y, canvas_w, canvas_h), frame_w, frame_h)
     leg = plan_legibility(px, allow_dark_text=allow_dark_text)
     shadow_rgba = (0, 0, 0, 200) if leg.text_rgb == WHITE else (255, 255, 255, 140)
     shadow = Image.new("RGBA", (canvas_w, canvas_h), (0, 0, 0, 0))
@@ -320,10 +388,7 @@ def render_caption(text: str, frame_w: int, frame_h: int, dst: Path, *, anchor_y
     return TextSprite(dst, left, pos_y, canvas_w, canvas_h, leg.before, leg.after, leg.correction)
 
 
-def render_tag(song_title: str, artist_name: str, frame_w: int, frame_h: int, dst: Path, *,
-               backgrounds: Sequence[np.ndarray] | None = None) -> TextSprite | None:
-    """Small 'song title — artist' pill at the bottom-left of the safe zone. With `backgrounds`, the pill's
-    opacity is raised when needed so the label reaches `MIN_CONTRAST` (it never switches to dark text)."""
+def _tag_layout(song_title: str, artist_name: str, frame_w: int, frame_h: int):
     title, artist = clean_text(song_title, 80).replace("\n", " "), clean_text(artist_name, 80).replace("\n", " ")
     label = " — ".join(p for p in (title, artist) if p)
     if not label:
@@ -342,8 +407,27 @@ def render_tag(song_title: str, artist_name: str, frame_w: int, frame_h: int, ds
     w = int(_text_w(font, label) + 2 * pad_x)
     h = int(ascent + descent + 2 * pad_y)
     y = int(frame_h * (1 - SAFE_BOTTOM)) - h - int(frame_h * 0.01)
+    return font, label, pad_x, pad_y, left, y, w, h
+
+
+def tag_box(song_title: str, artist_name: str, frame_w: int, frame_h: int) -> tuple[int, int, int, int] | None:
+    """(x, y, w, h) in frame pixels of the sprite `render_tag` will produce (None when there is no label)."""
+    lay = _tag_layout(song_title, artist_name, frame_w, frame_h)
+    return None if lay is None else lay[4:]
+
+
+def render_tag(song_title: str, artist_name: str, frame_w: int, frame_h: int, dst: Path, *,
+               backgrounds: Sequence[np.ndarray] | None = None,
+               box_samples: Sequence[np.ndarray] | None = None) -> TextSprite | None:
+    """Small 'song title — artist' pill at the bottom-left of the safe zone. With `box_samples` (full-resolution
+    crops of `tag_box(...)`, preferred) or `backgrounds`, the pill's opacity is raised when needed so the label
+    reaches `MIN_CONTRAST` (it never switches to dark text)."""
+    lay = _tag_layout(song_title, artist_name, frame_w, frame_h)
+    if lay is None:
+        return None
+    font, label, pad_x, pad_y, left, y, w, h = lay
     base = 120 / 255
-    px = box_pixels(backgrounds, (left, y, w, h), frame_w, frame_h) if backgrounds else None
+    px = _plan_pixels(backgrounds, box_samples, (left, y, w, h), frame_w, frame_h)
     leg = plan_legibility(px, base_backdrop=base)
     img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)

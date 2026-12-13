@@ -46,6 +46,7 @@ from app.providers.net import (
     EgressClient,
     HttpResult,
     http_status_of,
+    settles_at_zero,
 )
 
 from .prompt import MAX_PROMPT_CHARS, STYLE_PREFIX, build_prompt, clean_text  # noqa: F401 - re-exported
@@ -192,8 +193,11 @@ def usage_recorder(model: str, seconds: int | None = None
     """Settlement for every attempt:
 
     - connection never made -> 0;
-    - definite refusal: HTTP 4xx (incl. 429) -> 0, ``failed_requests``;
-    - HTTP 5xx (500/502/503/504) -> the reserved estimate (pessimistic: generation may have run);
+    - definite refusal: HTTP 4xx (incl. 429) or a 5xx other than 500/502/503/504 -> 0, ``failed_requests``
+      (``settles_at_zero``, shared with the image and LLM adapters);
+    - HTTP 500/502/503/504 -> the reserved estimate (pessimistic: generation may have run);
+    - any other unexpected HTTP status (1xx, 201/202/204, 3xx) -> the reserved estimate (F-039: the
+      provider may have accepted and billed the job);
     - complete 200 with ``usage`` -> cost from the reported tokens; when a clip WAS returned (F-036) all
       output tokens are priced at the video rate and the cost is floored at the documented per-second
       video price of the requested ``seconds``; a returned clip without usable counts -> the reservation;
@@ -206,10 +210,9 @@ def usage_recorder(model: str, seconds: int | None = None
                                    estimated_cost_usd=cost, paid=True)
 
     def _usage(result: HttpResult | None, outcome: AttemptOutcome) -> ProviderUsageRecord:
-        if outcome.kind == OUTCOME_NOT_SENT:
-            return rec({"failed_requests": 1.0}, 0.0)
-        if outcome.kind == OUTCOME_HTTP_STATUS and outcome.status_code is not None and 400 <= outcome.status_code < 500:
-            return rec({"failed_requests": 1.0}, 0.0)
+        if outcome.kind in (OUTCOME_NOT_SENT, OUTCOME_HTTP_STATUS):
+            cost = 0.0 if settles_at_zero(outcome) else float(outcome.reserved_cost_usd)
+            return rec({"failed_requests": 1.0}, cost)
         data = None
         if outcome.kind == OUTCOME_OK and result is not None and result.body:
             try:

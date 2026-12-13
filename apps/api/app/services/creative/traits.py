@@ -10,7 +10,11 @@ import hashlib
 import json
 from dataclasses import dataclass, field
 
-from soundseed_contracts.models import CampaignBrief, MusicAnalysisResult
+from soundseed_contracts.models import (
+    CampaignBrief,
+    MusicAnalysisResult,
+    SegmentCandidate,
+)
 
 from .palette import Affect, UserCue, affect_from_analysis, parse_user_cue
 from .text import clean
@@ -98,6 +102,29 @@ MOOD_THEMES_RO = {
     "emotional": "toate emoțiile deodată", "aggressive": "dovada că s-au înșelat",
     "empowering": "alegerea de a fi tu însuți",
 }
+# Romanian copy for the lyric-theme labels the local lyric heuristics emit (`app.services.music.lyrics.THEMES`,
+# English labels). Romanian copy only ever uses these translations: a theme label not in this table (an
+# unknown heuristic label, or free text from another lyric source) is never inserted raw into Romanian text
+# (Q-204). Articulated noun phrases, like MOOD_THEMES_RO, so they read naturally after "despre", "e", "cu";
+# none repeats an English label verbatim (Romanian "nostalgia" would be indistinguishable from the label).
+LYRIC_THEMES_RO = {
+    "love": "iubirea", "heartbreak": "o inimă frântă", "party & nightlife": "petrecerile și viața de noapte",
+    "freedom": "libertatea", "ambition & success": "ambiția și succesul", "nostalgia": "dorul de vremurile trecute",
+    "resilience": "puterea de a merge mai departe", "city life": "viața de oraș",
+    "self-confidence": "încrederea în sine", "friendship & togetherness": "prietenia și apropierea",
+}
+
+
+def lyric_themes_ro(themes: list[str]) -> list[str]:
+    """Romanian versions of known lyric-theme labels, in order; unknown labels are dropped."""
+    out: list[str] = []
+    for t in themes:
+        ro = LYRIC_THEMES_RO.get(t.strip().lower())
+        if ro and ro not in out:
+            out.append(ro)
+    return out
+
+
 TEMPO_RO = {"steady": "constant", "slow": "lent", "mid-tempo": "moderat", "driving": "alert", "fast": "rapid"}
 ENERGY_RO = {"low": "energie scăzută", "medium": "energie medie", "high": "energie ridicată"}
 
@@ -196,8 +223,8 @@ def build_context(brief: CampaignBrief, analysis: MusicAnalysisResult) -> SongCo
     if analysis.lyrics is not None:
         themes = [t for t in (clean(x, 40).lower() for x in analysis.lyrics.themes) if t]
         phrases = [p for p in (clean(x, 60) for x in analysis.lyrics.memorable_phrases) if p]
-    # lyric themes are only reused in Romanian copy when the lyrics themselves are Romanian
-    themes_ro = list(themes) if analysis.lyrics is not None and analysis.lyrics.language == "ro" else []
+    # Romanian copy gets lyric themes only through the fixed translation table (never a raw label, Q-204)
+    themes_ro = lyric_themes_ro(themes)
     for m in moods:
         t = MOOD_THEMES.get(m)
         if t and t not in themes:
@@ -212,7 +239,8 @@ def build_context(brief: CampaignBrief, analysis: MusicAnalysisResult) -> SongCo
             "objective": brief.objective, "platforms": [str(p) for p in brief.target_platforms],
             "notes": brief.audience_notes, "prefs": brief.creative_preferences, "lyrics": brief.lyrics,
             "bpm": round(analysis.bpm, 1), "moods": list(analysis.moods), "energy": analysis.energy_level,
-            "segments": [s.id for s in analysis.segments],
+            # segment content, not the random `id`: the seed must be a function of the inputs (round 9)
+            "segments": [segment_key(s) for s in analysis.segments],
         },
         sort_keys=True,
         ensure_ascii=True,
@@ -236,6 +264,11 @@ def build_context(brief: CampaignBrief, analysis: MusicAnalysisResult) -> SongCo
         user_cue=parse_user_cue(brief.creative_preferences, brief.audience_notes),
         themes_ro=themes_ro,
     )
+
+
+def segment_key(segment: SegmentCandidate) -> str:
+    """Content key for a segment (type and bounds). Entity ids are random UUIDs and must never feed a seed."""
+    return f"{segment.segment_type.value}:{segment.start_s:.3f}-{segment.end_s:.3f}"
 
 
 def stable_seed(*parts: str) -> int:

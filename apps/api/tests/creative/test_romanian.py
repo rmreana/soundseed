@@ -40,6 +40,14 @@ def _all_concepts(engine, brief, an):
     return aud, done
 
 
+def _without_user_text(text: str, brief, an) -> str:
+    user = [brief.song_title, brief.artist_name, *(an.lyrics.memorable_phrases if an.lyrics else []),
+            *(ln.strip() for ln in (brief.lyrics or "").splitlines() if ln.strip())]
+    for s in sorted(user, key=len, reverse=True):
+        text = text.replace(s, " ")
+    return text
+
+
 @pytest.mark.parametrize("fixture", [melancholic_indie, energetic_edm, confident_hiphop])
 def test_romanian_output_for_all_33_formats_validates(engine, fixture):
     brief, an = fixture()
@@ -61,7 +69,10 @@ def test_romanian_output_for_all_33_formats_validates(engine, fixture):
         copy = " ".join([c.title, c.opening_hook, c.caption, c.justification] +
                         [s.on_screen_text or "" for s in c.scenes] + [s.description for s in c.scenes])
         assert "{" not in copy and "}" not in copy
-        assert not re.search(r"\b(the|with|and your)\b", c.opening_hook + " " + c.caption), c.format_id
+        # no English template words; the user's own lyric lines, title and artist may be quoted verbatim
+        # (melancholic_indie is an English song: its "lyric-visualization" hook is the lyric line itself)
+        assert not re.search(r"\b(the|with|and your)\b", _without_user_text(c.opening_hook + " " + c.caption,
+                                                                            brief, an)), c.format_id
         # visual prompts stay English for stock search
         assert all(not RO_LETTERS.search(s.visual_prompt) for s in c.scenes)
 

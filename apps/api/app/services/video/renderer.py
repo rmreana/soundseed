@@ -24,6 +24,7 @@ import math
 import shutil
 import threading
 import time
+import uuid
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -828,26 +829,35 @@ class Renderer:
 
         Legibility hook (creative-3, round 6): each caption is rasterized against frames sampled from the
         rendered scene clips it will cover (incl. the incoming transition), so `text.render_caption` can measure
-        WCAG contrast on the real background pixels and add a backdrop / switch text colour when needed."""
+        WCAG contrast on the real background pixels and add a backdrop / switch text colour when needed.
+        Q-205 (round 9): the samples are FULL-RESOLUTION crops of exactly the caption/tag box (the layout is
+        computed first), never downscaled frames, so small bright detail cannot be averaged away."""
         out = []
-        tag_bgs: list[np.ndarray] = []
+        tag_box = text.tag_box(req.song_title, req.artist_name, width, height)
+        tag_crops: list[np.ndarray] = []
         for i, p in enumerate(plans):
-            bgs = self._clip_samples(p.clip, 0.0, p.frames / FPS, width, height)
-            tag_bgs += bgs[:: max(1, len(bgs) // 3)]
-            if not p.text:
+            cap_box = text.caption_box(p.text, width, height) if p.text else None
+            boxes = [b for b in (cap_box, tag_box) if b is not None]
+            crops = self._clip_samples(p.clip, 0.0, p.frames / FPS, width, height, boxes, work)
+            if tag_box is not None and crops:
+                tag = crops[-1]
+                tag_crops += tag[:: max(1, len(tag) // 3)]
+            if cap_box is None:
                 continue
+            cap = crops[0] if crops else []
             prev = plans[i - 1] if i > 0 else None
             if prev is not None and prev.overlap_f > 0:  # the transition blends the previous clip's tail in
-                bgs += self._clip_samples(prev.clip, prev.frames / FPS, (prev.frames + prev.overlap_f) / FPS,
-                                          width, height)
+                tail = self._clip_samples(prev.clip, prev.frames / FPS, (prev.frames + prev.overlap_f) / FPS,
+                                          width, height, [cap_box], work)
+                cap = cap + (tail[0] if tail else [])
             spr = text.render_caption(p.text, width, height, paths.child(work, f"text_{p.index:02d}.png"),
-                                      backgrounds=bgs or None,
+                                      box_samples=cap or None,
                                       allow_dark_text=i < len(plans) - 1)  # the last scene fades to black
             if spr is None:
                 continue
             out.append((spr, p.start_f / FPS, (p.start_f + p.frames) / FPS, True))
         tag = text.render_tag(req.song_title, req.artist_name, width, height, paths.child(work, "tag.png"),
-                              backgrounds=tag_bgs or None)
+                              box_samples=tag_crops or None)
         if tag is not None:
             total = (plans[-1].start_f + plans[-1].frames) / FPS
             out.append((tag, 0.0, total, False))
@@ -857,26 +867,42 @@ class Renderer:
         return out
 
     def _clip_samples(self, clip: Path | None, start_s: float, end_s: float, width: int, height: int,
-                      max_frames: int = 8) -> list[np.ndarray]:
-        """Up to `max_frames` downscaled RGB frames between start_s and end_s of one of OUR scene clips
-        (MP4 intermediates; fixed demuxer allowlist; numbers only in the filter). Empty list on any failure:
-        the caption then keeps its default stroke + shadow styling."""
-        if clip is None or end_s <= start_s:
+                      boxes: list[tuple[int, int, int, int]], work: Path, max_frames: int = 8
+                      ) -> list[list[np.ndarray]]:
+        """For each (x, y, w, h) in `boxes`: up to `max_frames` FULL-RESOLUTION RGB crops of that box, taken
+        between start_s and end_s of one of OUR scene clips (MP4 intermediate; fixed demuxer allowlist; numbers
+        only in the filter). One decode per call: FFmpeg crops the union of the boxes and writes raw frames to a
+        work file (too large for the capped stdout pipe); the boxes are sliced out here. Empty list on any
+        failure: the caption then keeps its default stroke + shadow styling."""
+        if clip is None or end_s <= start_s or not boxes:
             return []
-        sw, sh = max(2, (width // 6) // 2 * 2), max(2, (height // 6) // 2 * 2)
+        clamped = []
+        for x, y, w, h in boxes:
+            x0, y0 = max(0, min(int(x), width - 1)), max(0, min(int(y), height - 1))
+            x1, y1 = max(x0 + 1, min(int(x + w), width)), max(y0 + 1, min(int(y + h), height))
+            clamped.append((x0, y0, x1, y1))
+        ux0, uy0 = min(b[0] for b in clamped), min(b[1] for b in clamped)
+        ux1, uy1 = max(b[2] for b in clamped), max(b[3] for b in clamped)
+        uw, uh = ux1 - ux0, uy1 - uy0
         dur = end_s - start_s
         rate = max(0.5, min(8.0, max_frames / dur))
+        dst = paths.child(work, f"samples_{uuid.uuid4().hex}.rgb")
         cmd = self.ff.base() + input_args(clip, MP4_FORMATS, pre=["-ss", f"{start_s:.3f}", "-t", f"{dur:.3f}"]) + [
-            "-map", "0:v:0", "-vf", f"fps={rate:.4f},scale={sw}:{sh}:flags=area", "-frames:v", str(max_frames),
-            "-f", "rawvideo", "-pix_fmt", "rgb24", "pipe:1"]
+            "-map", "0:v:0", "-vf", f"fps={rate:.4f},crop={uw}:{uh}:{ux0}:{uy0}", "-frames:v", str(max_frames),
+            "-f", "rawvideo", "-pix_fmt", "rgb24", file_arg(dst)]
         try:
-            res = run(cmd, timeout_s=min(self.ff.timeout_s, 60))
-        except EngineError:
+            try:
+                run(cmd, timeout_s=min(self.ff.timeout_s, 60))
+                data = np.fromfile(dst, dtype=np.uint8, count=max_frames * uw * uh * 3)
+            except (EngineError, OSError, ValueError):
+                return []
+        finally:
+            dst.unlink(missing_ok=True)
+        n = data.size // (uw * uh * 3)
+        if not n:
             return []
-        frame_bytes = sw * sh * 3
-        n = len(res.stdout) // frame_bytes
-        data = np.frombuffer(res.stdout[: n * frame_bytes], dtype=np.uint8)
-        return [f for f in data.reshape(n, sh, sw, 3)] if n else []
+        frames = data[: n * uw * uh * 3].reshape(n, uh, uw, 3)
+        return [[f[y0 - uy0:y1 - uy0, x0 - ux0:x1 - ux0].copy() for f in frames] for x0, y0, x1, y1 in clamped]
 
     # ---- compose ------------------------------------------------------------
     def _beat_expr(self, req: RenderRequest, total: float) -> str | None:

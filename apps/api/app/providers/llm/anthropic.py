@@ -91,7 +91,7 @@ def _output_text(data: object) -> str:
 def usage_recorder(model: str) -> Callable[[HttpResult | None, AttemptOutcome], ProviderUsageRecord]:
     """`usage=` callback for EgressClient. Never raises. Same settlement rule as the Gemini adapters:
 
-    - connection never made, or an HTTP 4xx / non-server-error status (incl. 429, 529) -> cost 0;
+    - connection never made, an HTTP 4xx (incl. 429) or a 5xx other than 500/502/503/504 (e.g. 529) -> 0;
     - HTTP 500/502/503/504 -> the RESERVED estimate (F-032: may have failed after generating);
     - complete 200 with token usage -> real tokens and cost; a non-empty output with zero reported output
       tokens settles at the reservation (F-031);

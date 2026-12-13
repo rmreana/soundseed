@@ -315,17 +315,31 @@ class AttemptOutcome:
 UsageFn = Callable[[HttpResult | None, AttemptOutcome], ProviderUsageRecord]
 
 # F-032 (manager decision, conservative): server errors may have failed AFTER generation, so a paid
-# attempt answered with one of these settles at its reservation. Every other non-200 status (4xx incl.
-# 408/429, and other 5xx such as Anthropic's 529 "overloaded") is a rejection before generation -> $0.
+# attempt answered with one of these settles at its reservation. 4xx (incl. 408/429) and other 5xx such
+# as Anthropic's 529 "overloaded" are rejections before generation -> $0. Any other non-200 status
+# (1xx/2xx/3xx) settles at the reservation (F-039), see ``settles_at_zero``.
 PESSIMISTIC_ERROR_STATUSES = frozenset({500, 502, 503, 504})
 
 
 def settles_at_zero(outcome: AttemptOutcome) -> bool:
-    """True when a paid attempt cannot have been billed: never sent, or refused with a non-server-error
-    HTTP status. Shared by every paid adapter so they settle failures identically."""
+    """True when a paid attempt cannot have been billed. Shared by every paid adapter so they settle
+    failures identically.
+
+    Zero ONLY for: never sent; an HTTP 4xx refusal (incl. 408/429); a 5xx OUTSIDE
+    ``PESSIMISTIC_ERROR_STATUSES`` (e.g. Anthropic 529 "overloaded": rejected before generation, F-032).
+    Everything else settles at the reservation (F-039): an unexpected 1xx/2xx (201/202/204 may mean the
+    provider ACCEPTED and will bill the job), a 3xx, 500/502/503/504, a missing status, and every
+    non-HTTP-status outcome (ok/incomplete)."""
     if outcome.kind == OUTCOME_NOT_SENT:
         return True
-    return outcome.kind == OUTCOME_HTTP_STATUS and outcome.status_code not in PESSIMISTIC_ERROR_STATUSES
+    if outcome.kind != OUTCOME_HTTP_STATUS:
+        return False
+    status = outcome.status_code
+    if not isinstance(status, int) or isinstance(status, bool):
+        return False
+    if 400 <= status < 500:
+        return True
+    return 500 <= status < 600 and status not in PESSIMISTIC_ERROR_STATUSES
 
 
 class EgressClient:

@@ -188,7 +188,7 @@ def _output_text(data: object) -> str:
 def usage_recorder(model: str) -> Callable[[HttpResult | None, AttemptOutcome], ProviderUsageRecord]:
     """`usage=` callback for EgressClient. Never raises.
 
-    - connection never made, or an HTTP 4xx / non-server-error status -> cost 0 (``settles_at_zero``);
+    - never sent, HTTP 4xx, or a 5xx other than 500/502/503/504 -> 0 (``settles_at_zero``; 1xx/2xx/3xx -> reserved);
     - HTTP 500/502/503/504 -> the RESERVED estimate (F-032: may have failed after generating);
     - complete 200 with usage metadata -> real tokens (thinking billed at the output rate) and cost; but a
       non-empty output with zero reported output tokens settles at the reservation (F-031);

@@ -55,6 +55,10 @@ const OBJECTIVES = [
   "Introduce the artist to new listeners",
 ];
 
+// Display-only for now: the selection is kept in local state and is not sent to the API.
+const STYLES = ["Cinematic", "Lo-fi", "Performance", "Lyric-led", "Abstract"] as const;
+type Style = (typeof STYLES)[number];
+
 type SubmitPhase =
   | { kind: "idle" }
   | { kind: "creating" }
@@ -95,6 +99,7 @@ export default function NewCampaignPage() {
   const [assetError, setAssetError] = useState<string | null>(null);
   const [dragging, setDragging] = useState(false);
   const [phase, setPhase] = useState<SubmitPhase>({ kind: "idle" });
+  const [style, setStyle] = useState<Style>("Cinematic");
   const fileInput = useRef<HTMLInputElement>(null);
   const assetInput = useRef<HTMLInputElement>(null);
 
@@ -569,6 +574,31 @@ export default function NewCampaignPage() {
               {errors.desired_video_count ? (
                 <p className="mt-1.5 text-xs text-danger">{errors.desired_video_count}</p>
               ) : null}
+            </fieldset>
+
+            <fieldset>
+              <legend className="text-sm font-medium">Style</legend>
+              <div className="mt-2 flex flex-wrap gap-2" role="radiogroup">
+                {STYLES.map((s) => (
+                  <label
+                    key={s}
+                    className={cn(
+                      "cursor-pointer rounded-xl border px-4 py-2.5 text-sm transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent",
+                      style === s ? "border-accent/50 bg-accent-soft text-fg" : "border-line bg-ink-1 text-fg-muted hover:text-fg",
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="campaign-style"
+                      className="sr-only"
+                      value={s}
+                      checked={style === s}
+                      onChange={() => setStyle(s)}
+                    />
+                    {s}
+                  </label>
+                ))}
+              </div>
             </fieldset>
 
             <div className="grid gap-5 sm:grid-cols-2">
